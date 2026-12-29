@@ -1,26 +1,29 @@
-# Sindkrei
+# English Up — Curso Completo de Inglês
 
-crie uma página vazia e publique
+Página de apresentação e vendas de um curso de inglês, com identidade visual inspirada nos Estados Unidos, conteúdo em português brasileiro e trilha de aprendizagem progressiva.
 
-This project was built with [Lovable](https://lovable.dev).
+## Estrutura
 
-**Live app**: https://sindkrei.lovable.app
+- Apresentação do curso e proposta de aprendizagem.
+- Trilha demonstrativa com 12 módulos em carrossel horizontal responsivo.
+- Seções de método, possibilidades práticas e diferenciais.
+- Perguntas frequentes e chamada para consultar as informações de matrícula.
 
-## Build with Lovable
+## Desenvolvimento
 
-Continue developing this project in the [Lovable editor](https://lovable.dev/projects/258e2f35-d6ee-41d5-bdb6-9eb8a77851a8).
-
-- **Ship faster**: describe what you want to build and Lovable handles the code.
-- **Stay in sync**: every change made in Lovable is committed straight to this repository.
-- **Full ownership**: this code is yours. Push to `main` on GitHub and your changes sync back into Lovable, ready for your next prompt.
-
-## Development
-
-Prefer working locally? You need Node.js and npm — [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
+Requer Node.js e npm.
 
 ```sh
-git clone <this-repository-url>
-cd <repository-name>
-npm i
+npm install
 npm run dev
 ```
+
+Para verificar a compilação:
+
+```sh
+npm run build
+```
+
+## Observação
+
+As descrições dos módulos apresentam uma proposta de organização didática. Preço, condições comerciais, credenciais, garantias e links de matrícula devem ser adicionados somente após confirmação pelo responsável pelo curso.
