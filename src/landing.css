@@ -47,3 +47,20 @@
 .profile-question .mini-label{display:block;margin-top:25px;color:var(--royal);font-weight:800;letter-spacing:1.5px;font-size:11px}.profile-question h3{margin-top:13px}
 
 @media(max-width:800px){.hero-copy{display:contents}}
+
+
+/* Visual correction: clearer palette, clean marquee edges and offer hierarchy */
+.english-page{--paper:#fff;--fog:#f2f6fc;--ice:#e6effc;--navy:#102b55;--navy-raised:#193967;--royal:#2456a0;--signal:#d92f45;--ink:#14233d;--soft-ink:#52627b;--light-blue:#b9d6ff;--muted-on-dark:#e0e9f6;--dark-line:rgba(255,255,255,.2);--line:#d7e1ef}
+.english-hero{background:linear-gradient(130deg,#244f8c 0%,#376eae 58%,#dceafa 150%)}
+.benefits-strip{background:#214f91}
+.modules-section{background:linear-gradient(135deg,#102b55,#173d70)}
+.module-marquee{mask-image:none!important;-webkit-mask-image:none!important;padding:12px 0 24px}
+.module-marquee-track{filter:none}
+.module-marquee .module-card{box-shadow:none!important}
+.module-marquee .module-card:before,.module-marquee .module-card:after{box-shadow:none!important}
+.guarantee-section{background:linear-gradient(135deg,#e7effa,#f7faff)}
+.enrollment-section{background:linear-gradient(135deg,#102b55,#1b477e)}
+.enrollment-card{border:1px solid rgba(255,255,255,.22);box-shadow:0 22px 55px rgba(4,20,47,.22)}
+.enrollment-card .english-button{background:#d92f45}
+.english-section:nth-of-type(even):not(.modules-section):not(.quiz-section):not(.enrollment-section){background-color:#f5f8fd}
+@media(max-width:600px){.module-marquee{padding-left:0;padding-right:0}.module-marquee-track{filter:none}.guarantee-section{padding:60px 0}}
