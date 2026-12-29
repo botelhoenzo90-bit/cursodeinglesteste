@@ -1,26 +1,137 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useRef,useState } from "react";
-import landingCss from "../landing.css?url";
-import { ArrowRight,BookOpen,Check,ChevronLeft,ChevronRight,Globe2,Headphones,Menu,Mic2,Play,Sparkles,X } from "lucide-react";
-export const Route=createFileRoute("/")({head:()=>({meta:[{title:"English Up | Curso Completo de Inglês"},{name:"description",content:"Aprenda inglês do básico à comunicação avançada em uma jornada prática e progressiva."}],links:[{rel:"stylesheet",href:landingCss}]}),component:EnglishLanding});
-const modules=[
-["01","A base do inglês","Sons, alfabeto, saudações e primeiras frases.","BEGINNER","Aa"],["02","Vocabulário essencial","Palavras e expressões para o cotidiano.","BEGINNER","ABC"],["03","Gramática sem complicação","Estruturas para montar suas frases.","BEGINNER","Aa"],["04","Pronúncia e listening","Treine os ouvidos e fale com clareza.","BEGINNER","♫"],["05","Conversação do dia a dia","Perguntas, respostas e diálogos reais.","A1–A2","HELLO"],["06","Inglês para viagens","Aeroporto, hotel, restaurantes e deslocamentos.","A2","USA"],["07","Inglês no trabalho","Reuniões, apresentações e comunicação profissional.","A2–B1","WORK"],["08","Inglês com filmes e séries","Compreensão auditiva e expressões naturais.","B1","PLAY"],["09","Tempos verbais e estruturas","Amplie suas construções e ganhe autonomia.","B1","TIME"],["10","Conversação intermediária","Desenvolva ideias, opiniões e narrativas.","B1–B2","TALK"],["11","Inglês avançado","Nuances, vocabulário e comunicação precisa.","B2","PRO"],["12","Fluência na prática","Conecte o aprendizado em contextos reais.","B2+","GO"]
-] as const;
-const faqs=[["Preciso saber inglês para começar?","Não. A trilha foi organizada para receber quem está começando e avançar gradualmente por fundamentos, vocabulário, gramática, escuta e conversação."],["Como os módulos estão organizados?","O conteúdo está apresentado em uma sequência progressiva, do nível iniciante a temas intermediários e avançados. Consulte a área de matrícula para confirmar o conteúdo liberado."],["Posso estudar no meu ritmo?","A proposta é permitir que você organize os estudos conforme sua rotina. A disponibilidade e as regras de acesso devem ser confirmadas na matrícula."],["Posso assistir pelo celular?","Consulte as condições da plataforma e os dispositivos compatíveis na inscrição."],["Vou aprender a falar inglês?","O percurso trabalha vocabulário, compreensão, pronúncia e conversação. O progresso depende da prática e da constância de cada estudante."],["Como faço minha matrícula?","As condições comerciais e o canal oficial de matrícula devem ser consultados com a equipe responsável pelo curso."]];
-function EnglishLanding(){
-const track=useRef<HTMLDivElement>(null);const [faq,setFaq]=useState<number|null>(0);const [active,setActive]=useState(0);const [menu,setMenu]=useState(false);
-const enroll=()=>document.getElementById("inscricao")?.scrollIntoView({behavior:"smooth"});
-const go=(dir:number)=>{const next=Math.max(0,Math.min(modules.length-1,active+dir));setActive(next);const card=track.current?.querySelector<HTMLElement>('[data-i="'+next+'"]');if(card&&track.current)track.current.scrollTo({left:card.offsetLeft-track.current.offsetLeft,behavior:"smooth"});};
-return <main className="english-site">
-<header className="topbar"><div className="wrap nav-wrap"><a className="brand" href="#inicio"><span className="brand-mark">E<span>U</span></span><span>ENGLISH<small>UP YOUR WORLD</small></span></a><button className="mobile-toggle" onClick={()=>setMenu(!menu)} aria-label="Abrir menu">{menu?<X/>:<Menu/>}</button><nav className={menu?"nav-links open":"nav-links"}>{[["O curso","#curso"],["Módulos","#modulos"],["Método","#metodo"],["Dúvidas","#faq"]].map(([t,h])=><a key={h} href={h} onClick={()=>setMenu(false)}>{t}</a>)}<button className="nav-cta" onClick={enroll}>Quero aprender <ArrowRight size={16}/></button></nav></div></header>
-<section className="hero" id="inicio"><div className="wrap hero-grid"><div className="hero-copy"><div className="eyebrow"><span className="flag-mini">🇺🇸</span> YOUR WORLD. YOUR WORDS.</div><h1>O inglês que abre portas para um <em>mundo inteiro.</em></h1><p className="hero-lead">Do primeiro <b>“hello”</b> à confiança para se comunicar. Uma jornada completa para construir seu inglês com clareza, prática e evolução passo a passo.</p><div className="hero-actions"><button className="btn btn-red" onClick={enroll}>QUERO COMEÇAR AGORA <ArrowRight size={18}/></button><a className="btn btn-glass" href="#modulos"><Play size={16}/> Conhecer o curso</a></div><div className="hero-proof"><span><Check/> Do básico ao avançado</span><span><Check/> Evolução passo a passo</span></div></div><div className="hero-art"><div className="hero-photo"/><div className="photo-shade"/><div className="hero-stamp"><span>THE WORLD</span><b>IS YOURS</b><i>✦</i></div><div className="hero-note"><span className="note-icon">Aa</span><span><b>Speak with confidence</b><small>Um passo de cada vez.</small></span></div><div className="flag-ribbon"><span>★ ★ ★</span><b>UNITED STATES</b></div></div></div><div className="hero-bottom"><div className="wrap hero-bottom-inner"><span>LEARN <b>·</b> PRACTICE <b>·</b> SPEAK <b>·</b> EXPLORE</span><span className="bottom-line"/><span>YOUR ENGLISH JOURNEY STARTS HERE <ArrowRight size={14}/></span></div></div></section>
-<section className="benefit-strip" id="curso"><div className="wrap benefit-row">{[[Globe2,"Inglês para o mundo","Comunicação para a vida real"],[BookOpen,"Trilha completa","Aprendizado em etapas"],[Headphones,"Escuta e pronúncia","Treine sua compreensão"],[Mic2,"Mais conversação","Use o idioma com confiança"]].map(([Icon,t,d]:any)=><div className="benefit" key={t}><span className="benefit-icon"><Icon size={22}/></span><span><b>{t}</b><small>{d}</small></span></div>)}</div></section>
-<section className="intro-section"><div className="wrap intro-grid"><div className="intro-visual"><div className="intro-image"/><div className="image-caption"><span>NEW YORK · USA</span><b>Think bigger.<br/>Go further.</b></div><span className="intro-star">✳</span></div><div className="intro-copy"><div className="eyebrow blue">THE FIRST STEP</div><h2>Você entende algumas palavras… mas na hora de falar, <em>trava?</em></h2><p>Talvez você já tenha tentado aprender inglês, mas ficou perdido entre regras, listas de palavras e aulas sem conexão com a vida real.</p><p>Aprender pode ser mais leve quando existe uma direção. Percorra uma sequência organizada para construir sua base, entender melhor e se expressar com mais segurança.</p><ul className="check-list">{["Pare de estudar sem saber qual é o próximo passo.","Construa frases e amplie seu vocabulário gradualmente.","Pratique compreensão, pronúncia e comunicação.","Leve o inglês para situações que fazem parte da sua vida."].map(x=><li key={x}><Check size={17}/>{x}</li>)}</ul><a href="#modulos" className="text-link">Veja tudo o que você vai aprender <ArrowRight size={17}/></a></div></div></section>
-<section className="curriculum" id="modulos"><div className="wrap"><div className="curriculum-head"><div><div className="eyebrow red">YOUR LEARNING ROADMAP</div><h2>Uma jornada completa.<br/><em>Um novo jeito de ver o mundo.</em></h2><p>Explore os módulos e descubra como sua aprendizagem evolui, etapa por etapa.</p></div><div className="carousel-controls"><button onClick={()=>go(-1)} aria-label="Módulo anterior" className="arrow-btn"><ChevronLeft/></button><button onClick={()=>go(1)} aria-label="Próximo módulo" className="arrow-btn"><ChevronRight/></button></div></div><div className="module-track" ref={track} onScroll={()=>{const el=track.current;if(!el)return;const cards=[...el.querySelectorAll<HTMLElement>("[data-i]")];let best=0,dist=Infinity;cards.forEach((c,i)=>{const d=Math.abs(c.offsetLeft-el.offsetLeft-el.scrollLeft);if(d<dist){dist=d;best=i;}});setActive(best);}}>{modules.map(([n,t,d,l,s],i)=><article className={"module-card module-"+(i%4)} data-i={i} key={n}><div className="module-art"><span className="module-symbol">{s}</span><span className="module-country">ENGLISH · {n}</span><span className="module-stars">✦ ✦ ✦</span></div><div className="module-info"><div className="module-meta"><span>MÓDULO {n}</span><span className="level">{l}</span></div><h3>{t}</h3><p>{d}</p><span className="module-link">EXPLORAR ETAPA <ArrowRight size={14}/></span></div></article>)}</div><div className="carousel-foot"><div className="carousel-dots">{modules.map((m,i)=><button key={m[0]} aria-label={"Ir ao módulo "+m[0]} className={active===i?"active":""} onClick={()=>{setActive(i);const c=track.current?.querySelector<HTMLElement>('[data-i="'+i+'"]');if(c&&track.current)track.current.scrollTo({left:c.offsetLeft-track.current.offsetLeft,behavior:"smooth"});}}/>)}</div><span>DESLIZE PARA DESCOBRIR <ArrowRight size={14}/></span></div></div></section>
-<section className="method-section" id="metodo"><div className="wrap"><div className="center-heading"><div className="eyebrow blue">A CLEAR PATH FORWARD</div><h2>Aprenda com direção.<br/><em>Evolua com consistência.</em></h2><p>Uma experiência organizada para transformar o estudo em prática e a prática em comunicação.</p></div><div className="steps">{[["01","Comece pela base","Conheça sons, palavras e estruturas essenciais."],["02","Entenda como funciona","Aprenda a organizar frases e reconhecer padrões."],["03","Treine seus ouvidos","Desenvolva a compreensão e a pronúncia."],["04","Coloque em prática","Explore diálogos e situações do cotidiano."],["05","Avance cada vez mais","Amplie seu repertório e sua autonomia."]].map(([n,t,d])=><article className="step" key={n}><span className="step-number">{n}</span><span className="step-line"/><h3>{t}</h3><p>{d}</p></article>)}</div></div></section>
-<section className="possibilities"><div className="wrap possibilities-grid"><div><div className="eyebrow red">BEYOND THE CLASSROOM</div><h2>O inglês acompanha você <em>por toda parte.</em></h2><p>Imagine ter mais liberdade para explorar conteúdos, conhecer pessoas e aproveitar oportunidades em outros lugares do mundo.</p><button className="btn btn-red" onClick={enroll}>QUERO DAR ESSE PASSO <ArrowRight size={17}/></button></div><div className="world-cards"><article className="world-card world-travel"><span>01 / TRAVEL</span><b>Explore<br/>the world.</b><small>Viaje com mais autonomia.</small></article><article className="world-card world-career"><span>02 / CAREER</span><b>Grow<br/>your career.</b><small>Amplie suas possibilidades.</small></article><article className="world-card world-culture"><span>03 / CULTURE</span><b>Understand<br/>more.</b><small>Curta conteúdos no original.</small></article><article className="world-card world-people"><span>04 / PEOPLE</span><b>Connect<br/>with people.</b><small>Crie novas conexões.</small></article></div></div></section>
-<section className="features"><div className="wrap"><div className="center-heading"><div className="eyebrow blue">WHY ENGLISH UP</div><h2>Mais do que decorar palavras.<br/><em>Aprenda a usar o inglês.</em></h2></div><div className="feature-grid">{[[BookOpen,"Conteúdo em sequência","Uma trilha organizada para você saber o que estudar e como avançar."],[Headphones,"Compreensão auditiva","Contato com sons, pronúncia e expressões para treinar seus ouvidos."],[Mic2,"Comunicação prática","Aprendizado conectado a conversas e situações do cotidiano."],[Sparkles,"Evolução gradual","Fundamentos que dão suporte para avançar com consistência."]].map(([Icon,t,d]:any)=><article className="feature-card" key={t}><span><Icon size={24}/></span><h3>{t}</h3><p>{d}</p></article>)}</div></div></section>
-<section className="enroll" id="inscricao"><div className="wrap enroll-panel"><div className="enroll-orbit">✦</div><div className="eyebrow">IT'S YOUR TIME</div><h2>Seu próximo destino<br/>pode começar com <em>“hello”.</em></h2><p>Dê o primeiro passo para construir seu inglês com uma jornada completa e progressiva.</p><button className="btn btn-white" onClick={()=>document.getElementById("faq")?.scrollIntoView({behavior:"smooth"})}>QUERO SABER COMO COMEÇAR <ArrowRight size={18}/></button><small>Consulte as informações de matrícula e as condições de acesso no canal oficial do curso.</small></div></section>
-<section className="faq-section" id="faq"><div className="wrap faq-grid"><div><div className="eyebrow blue">QUESTIONS? WE'RE HERE.</div><h2>Ficou com<br/>alguma dúvida?</h2><p>Reunimos respostas para ajudar você a conhecer melhor a proposta do curso.</p><div className="faq-decoration">FAQ <span>✳</span></div></div><div className="faq-list">{faqs.map(([q,a],i)=><article className="faq-item" key={q}><button onClick={()=>setFaq(faq===i?null:i)} aria-expanded={faq===i}><span>{q}</span><span className="faq-plus">{faq===i?"−":"+"}</span></button>{faq===i&&<p>{a}</p>}</article>)}</div></div></section>
-<footer className="footer"><div className="wrap footer-main"><a className="brand footer-brand" href="#inicio"><span className="brand-mark">E<span>U</span></span><span>ENGLISH<small>UP YOUR WORLD</small></span></a><p>Aprenda hoje. Explore amanhã.<br/>Your world starts with English.</p><a className="footer-top" href="#inicio">VOLTAR AO TOPO ↑</a></div><div className="wrap footer-bottom"><span>© {new Date().getFullYear()} English Up. Todos os direitos reservados.</span><span>LEARN · PRACTICE · SPEAK</span></div></footer></main>;
+import { useRef, useState } from "react";
+import cssUrl from "../landing.css?url";
+import { ArrowDown, ArrowLeft, ArrowRight, BookOpen, Check, ChevronDown, Globe2, Headphones, Menu, Mic2, Plane, Play, Sparkles, X } from "lucide-react";
+
+export const Route = createFileRoute("/")({
+  head: () => ({
+    meta: [
+      { title: "English Up | Destrave seu inglês" },
+      { name: "description", content: "Uma jornada de inglês do básico à comunicação: vocabulário, gramática, compreensão e conversação." },
+    ],
+    links: [{ rel: "stylesheet", href: cssUrl }],
+  }),
+  component: EnglishUpPage,
+});
+
+const modules = [
+  { n: "01", level: "START", title: "Primeiros passos", desc: "Alfabeto, sons, cumprimentos e as primeiras frases.", icon: "HELLO", color: "blue" },
+  { n: "02", level: "BÁSICO", title: "Vocabulário essencial", desc: "Palavras e expressões para falar sobre sua rotina.", icon: "WORDS", color: "red" },
+  { n: "03", level: "BÁSICO", title: "Gramática na prática", desc: "Monte frases, faça perguntas e organize suas ideias.", icon: "A + B", color: "cream" },
+  { n: "04", level: "BÁSICO", title: "Pronúncia e listening", desc: "Reconheça sons e desenvolva a compreensão auditiva.", icon: "♫", color: "blue" },
+  { n: "05", level: "A1 · A2", title: "Conversação cotidiana", desc: "Diálogos, perguntas e situações do dia a dia.", icon: "LET'S TALK", color: "red" },
+  { n: "06", level: "A2", title: "Inglês para viagens", desc: "Aeroporto, hospedagem, restaurantes e passeios.", icon: "TRAVEL", color: "cream" },
+  { n: "07", level: "A2 · B1", title: "Inglês profissional", desc: "Vocabulário e comunicação para o ambiente de trabalho.", icon: "CAREER", color: "blue" },
+  { n: "08", level: "B1", title: "Inglês com conteúdos", desc: "Filmes, séries, músicas e expressões naturais.", icon: "PLAY", color: "red" },
+  { n: "09", level: "B1", title: "Tempos verbais", desc: "Entenda estruturas e fale sobre diferentes momentos.", icon: "TIME", color: "cream" },
+  { n: "10", level: "B1 · B2", title: "Conversação intermediária", desc: "Conte histórias, explique ideias e dê opiniões.", icon: "SPEAK", color: "blue" },
+  { n: "11", level: "B2", title: "Expansão do inglês", desc: "Amplie repertório, precisão e naturalidade.", icon: "LEVEL UP", color: "red" },
+  { n: "12", level: "PRÁTICA", title: "Inglês em ação", desc: "Conecte o que aprendeu a contextos reais.", icon: "GO!", color: "cream" },
+];
+
+const questions = [
+  ["Preciso ter conhecimento prévio?", "Não. A proposta começa pelos fundamentos do idioma e avança gradualmente. Você pode iniciar mesmo que esteja dando os primeiros passos."],
+  ["O curso é indicado para quem está começando?", "Sim. A trilha apresenta conteúdos introdutórios e segue para temas de maior complexidade, respeitando uma progressão de aprendizagem."],
+  ["Como os módulos estão organizados?", "Os módulos percorrem vocabulário, gramática, pronúncia, compreensão auditiva e conversação, além de temas ligados a viagens e trabalho."],
+  ["Posso estudar pelo celular?", "A compatibilidade, a plataforma e as condições de acesso devem ser confirmadas no canal oficial de matrícula."],
+  ["Em quanto tempo vou aprender inglês?", "O ritmo de evolução varia conforme seu ponto de partida, frequência de estudo e prática. O curso oferece uma trilha de conteúdos; fluência exige dedicação contínua."],
+  ["Onde vejo valores e acesso?", "As informações atualizadas sobre investimento, pagamento e liberação do conteúdo devem ser consultadas no canal oficial de inscrição."],
+];
+
+function EnglishUpPage() {
+  const track = useRef<HTMLDivElement>(null);
+  const [openFaq, setOpenFaq] = useState<number | null>(0);
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [active, setActive] = useState(0);
+  const scrollModules = (direction: number) => {
+    const el = track.current;
+    if (!el) return;
+    const amount = Math.max(280, el.clientWidth * 0.82);
+    el.scrollBy({ left: direction * amount, behavior: "smooth" });
+  };
+  const scrollToEnroll = () => document.getElementById("matricula")?.scrollIntoView({ behavior: "smooth" });
+  return (
+    <main className="eu-page">
+      <header className="eu-header">
+        <div className="eu-container eu-nav">
+          <a className="eu-logo" href="#top" aria-label="English Up início"><span className="eu-logo-mark">E<span>U</span></span><span className="eu-logo-type">ENGLISH UP<small>YOUR WORLD STARTS HERE</small></span></a>
+          <button className="eu-menu-toggle" aria-label="Abrir menu" onClick={() => setMenuOpen(!menuOpen)}>{menuOpen ? <X /> : <Menu />}</button>
+          <nav className={menuOpen ? "eu-menu is-open" : "eu-menu"}>
+            <a href="#curso" onClick={() => setMenuOpen(false)}>O curso</a><a href="#conteudo" onClick={() => setMenuOpen(false)}>Conteúdo</a><a href="#metodo" onClick={() => setMenuOpen(false)}>Como funciona</a><a href="#duvidas" onClick={() => setMenuOpen(false)}>Dúvidas</a>
+            <button className="eu-nav-cta" onClick={scrollToEnroll}>QUERO COMEÇAR <ArrowRight size={15} /></button>
+          </nav>
+        </div>
+      </header>
+
+      <section className="eu-hero" id="top">
+        <div className="eu-hero-stars" />
+        <div className="eu-container eu-hero-layout">
+          <div className="eu-hero-copy">
+            <div className="eu-kicker"><span className="eu-flag">🇺🇸</span> OPEN YOUR WORLD</div>
+            <h1>O inglês não precisa ser um sonho distante<span>.</span></h1>
+            <p className="eu-hero-sub">Comece do básico, construa sua confiança e avance para se comunicar em um mundo de novas possibilidades.</p>
+            <div className="eu-hero-buttons"><button className="eu-btn eu-btn-red" onClick={scrollToEnroll}>QUERO APRENDER INGLÊS <ArrowRight size={18} /></button><a className="eu-btn eu-btn-outline" href="#conteudo"><Play size={15} /> CONHECER O CONTEÚDO</a></div>
+            <div className="eu-hero-checks"><span><Check size={16} /> Do básico em diante</span><span><Check size={16} /> Conteúdo organizado</span></div>
+          </div>
+          <div className="eu-hero-visual">
+            <div className="eu-hero-photo" role="img" aria-label="Vista de Manhattan, Nova York" />
+            <div className="eu-photo-overlay" />
+            <div className="eu-photo-label"><span>NEW YORK CITY</span><b>THE WORLD<br />IS WAITING.</b><i>USA · 40° N</i></div>
+            <div className="eu-round-stamp"><span>LEARN</span><b>✦</b><span>EXPLORE</span></div>
+            <div className="eu-floating-card"><span className="eu-card-icon">Aa</span><span><b>One step at a time.</b><small>Seu inglês começa aqui.</small></span></div>
+          </div>
+        </div>
+        <div className="eu-hero-marquee"><div className="eu-container"><span>LEARN</span><b>✦</b><span>PRACTICE</span><b>✦</b><span>SPEAK</span><b>✦</b><span>EXPLORE</span><b>✦</b><span>CONNECT</span></div></div>
+      </section>
+
+      <section className="eu-benefits" id="curso"><div className="eu-container eu-benefit-grid">
+        <article><span><Globe2 /></span><div><b>Um idioma, novos caminhos</b><small>Mais possibilidades no mundo.</small></div></article>
+        <article><span><BookOpen /></span><div><b>Trilha de aprendizagem</b><small>Conteúdos em sequência.</small></div></article>
+        <article><span><Headphones /></span><div><b>Ouvir e compreender</b><small>Treine seus ouvidos.</small></div></article>
+        <article><span><Mic2 /></span><div><b>Falar com confiança</b><small>Pratique a comunicação.</small></div></article>
+      </div></section>
+
+      <section className="eu-intro eu-section"><div className="eu-container eu-intro-grid">
+        <div className="eu-intro-picture"><div className="eu-intro-photo" /><div className="eu-picture-note"><span>YOUR NEXT CHAPTER</span><b>Say yes<br />to the world.</b></div><span className="eu-red-star">✳</span></div>
+        <div className="eu-intro-text"><div className="eu-label">TALVEZ VOCÊ SE IDENTIFIQUE</div><h2>Você até conhece algumas palavras. Mas, na hora de falar, <em>falta confiança?</em></h2>
+          <p>Aprender um novo idioma pode parecer complicado quando você não sabe por onde começar ou sente que está sempre estudando assuntos soltos.</p>
+          <p>O English Up reúne uma sequência de temas para ajudar você a construir sua base, desenvolver a compreensão e levar o idioma para situações práticas.</p>
+          <ul>{["Entenda os fundamentos antes de avançar.","Amplie seu vocabulário com temas do cotidiano.","Trabalhe pronúncia, escuta e construção de frases.","Conheça expressões usadas em diferentes situações."].map(item => <li key={item}><Check size={17} />{item}</li>)}</ul>
+          <a className="eu-inline-link" href="#conteudo">DESCUBRA A TRILHA COMPLETA <ArrowRight size={16} /></a>
+        </div>
+      </div></section>
+
+      <section className="eu-curriculum eu-section" id="conteudo"><div className="eu-container">
+        <div className="eu-section-head"><div><div className="eu-label eu-label-light">YOUR ENGLISH ROADMAP</div><h2>Do primeiro “hello”<br />a novas possibilidades<span>.</span></h2><p>Explore os temas que fazem parte da jornada de aprendizagem.</p></div><div className="eu-slider-arrows"><button onClick={() => scrollModules(-1)} aria-label="Voltar módulos"><ArrowLeft /></button><button onClick={() => scrollModules(1)} aria-label="Avançar módulos"><ArrowRight /></button></div></div>
+        <div className="eu-module-track" ref={track} onScroll={() => { const el = track.current; if (!el) return; const cards = Array.from(el.querySelectorAll<HTMLElement>("[data-module]")); let nearest = 0; let distance = Number.POSITIVE_INFINITY; cards.forEach((card, index) => { const current = Math.abs(card.getBoundingClientRect().left - el.getBoundingClientRect().left); if (current < distance) { distance = current; nearest = index; } }); setActive(nearest); }}>
+          {modules.map((m, i) => <article className={"eu-module eu-module-" + m.color} data-module key={m.n}><div className="eu-module-art"><span className="eu-module-index">UNIT {m.n}</span><strong>{m.icon}</strong><span className="eu-module-spark">✦ ✦ ✦</span></div><div className="eu-module-body"><div className="eu-module-meta"><span>MÓDULO {m.n}</span><small>{m.level}</small></div><h3>{m.title}</h3><p>{m.desc}</p><span className="eu-module-bottom">ETAPA DE APRENDIZAGEM <ArrowRight size={14} /></span></div></article>)}
+        </div>
+        <div className="eu-track-foot"><div className="eu-track-dots">{modules.map((m, i) => <button key={m.n} className={active === i ? "selected" : ""} aria-label={"Ir ao módulo " + m.n} onClick={() => { const el = track.current; const card = el?.querySelectorAll<HTMLElement>("[data-module]")[i]; if (el && card) el.scrollTo({ left: card.offsetLeft - el.offsetLeft, behavior: "smooth" }); setActive(i); }} />)}</div><span>DESLIZE PARA VER OS 12 MÓDULOS <ArrowRight size={14} /></span></div>
+      </div></section>
+
+      <section className="eu-method eu-section" id="metodo"><div className="eu-container"><div className="eu-centered"><div className="eu-label">SIMPLES DE ENTENDER. FÁCIL DE ACOMPANHAR.</div><h2>Aprender um idioma é uma jornada.<br /><em>Tenha um caminho para seguir.</em></h2><p>Uma progressão que conecta conhecimento, compreensão e prática.</p></div><div className="eu-method-steps">
+        {[["01","Construa sua base","Comece pelos sons, palavras e expressões fundamentais."],["02","Organize suas frases","Conheça estruturas e padrões para se comunicar."],["03","Treine a compreensão","Desenvolva o listening e reconheça diferentes sons."],["04","Pratique conversas","Explore diálogos e situações do cotidiano."],["05","Amplie seu repertório","Avance para temas e construções mais complexas."]].map(([n,t,d]) => <article key={n}><span>{n}</span><div className="eu-step-rule" /><h3>{t}</h3><p>{d}</p></article>)}
+      </div></div></section>
+
+      <section className="eu-world"><div className="eu-container eu-world-grid"><div><div className="eu-label">ENGLISH GOES EVERYWHERE</div><h2>O mundo fica maior quando você <em>se comunica.</em></h2><p>Viajar, estudar, trabalhar ou simplesmente aproveitar seus conteúdos favoritos: o inglês pode fazer parte de muitos momentos da sua vida.</p><button className="eu-btn eu-btn-red" onClick={scrollToEnroll}>COMECE SUA JORNADA <ArrowRight size={17} /></button></div><div className="eu-world-tiles">
+        <article className="eu-world-tile eu-tile-travel"><span>01 / TRAVEL</span><b>Explore<br />new places.</b><small>Descubra novos destinos.</small></article>
+        <article className="eu-world-tile eu-tile-career"><span>02 / CAREER</span><b>Go further<br />at work.</b><small>Amplie seus horizontes.</small></article>
+        <article className="eu-world-tile eu-tile-culture"><span>03 / CULTURE</span><b>Enjoy the<br />original.</b><small>Conecte-se a outros conteúdos.</small></article>
+        <article className="eu-world-tile eu-tile-people"><span>04 / CONNECTION</span><b>Meet the<br />world.</b><small>Crie novas conexões.</small></article>
+      </div></div></section>
+
+      <section className="eu-features eu-section"><div className="eu-container"><div className="eu-centered"><div className="eu-label">WHY ENGLISH UP</div><h2>Mais clareza para estudar.<br /><em>Mais repertório para avançar.</em></h2></div><div className="eu-feature-grid">
+        <article><span><BookOpen /></span><h3>Conteúdo progressivo</h3><p>Uma sequência que parte dos fundamentos e apresenta novos desafios.</p></article>
+        <article><span><Headphones /></span><h3>Compreensão auditiva</h3><p>Temas voltados a sons, pronúncia e entendimento do idioma falado.</p></article>
+        <article><span><Mic2 /></span><h3>Comunicação cotidiana</h3><p>Vocabulário e diálogos conectados a situações que você pode vivenciar.</p></article>
+        <article><span><Sparkles /></span><h3>Aprendizado amplo</h3><p>Assuntos de viagens, trabalho, cultura e desenvolvimento do idioma.</p></article>
+      </div></div></section>
+
+      <section className="eu-enroll" id="matricula"><div className="eu-container"><div className="eu-enroll-panel"><div className="eu-enroll-decoration">USA <span>✦</span> ENGLISH</div><div className="eu-label eu-label-light">YOUR TIME IS NOW</div><h2>Seu próximo capítulo<br />pode começar com <em>hello.</em></h2><p>Dê o primeiro passo para aprender inglês com uma trilha completa e organizada.</p><a className="eu-btn eu-btn-white" href="#duvidas">QUERO SABER COMO COMEÇAR <ArrowRight size={18} /></a><small>Consulte as informações de matrícula, valores e acesso no canal oficial do curso.</small></div></div></section>
+
+      <section className="eu-faq eu-section" id="duvidas"><div className="eu-container eu-faq-grid"><div><div className="eu-label">FREQUENT QUESTIONS</div><h2>Suas dúvidas,<br />respondidas<span>.</span></h2><p>Confira algumas informações importantes antes de iniciar sua jornada.</p><div className="eu-faq-mark">FAQ<span>✳</span></div></div><div className="eu-questions">{questions.map(([q, a], i) => <article className={openFaq === i ? "eu-question is-open" : "eu-question"} key={q}><button aria-expanded={openFaq === i} onClick={() => setOpenFaq(openFaq === i ? null : i)}><span>{q}</span><ChevronDown size={19} /></button>{openFaq === i && <p>{a}</p>}</article>)}</div></div></section>
+
+      <footer className="eu-footer"><div className="eu-container"><div className="eu-footer-main"><a className="eu-logo eu-footer-logo" href="#top"><span className="eu-logo-mark">E<span>U</span></span><span className="eu-logo-type">ENGLISH UP<small>YOUR WORLD STARTS HERE</small></span></a><p>Seu mundo começa com uma palavra.<br /><b>Your world starts here.</b></p><a href="#top">VOLTAR AO TOPO ↑</a></div><div className="eu-footer-bottom"><span>© {new Date().getFullYear()} English Up. Todos os direitos reservados.</span><span>LEARN · PRACTICE · SPEAK · EXPLORE</span></div></div></footer>
+    </main>
+  );
 }
