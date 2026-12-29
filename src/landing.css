@@ -123,3 +123,54 @@
 @media(max-width:850px){.offer-layout{grid-template-columns:1fr;gap:35px}.offer-layout>.section-heading{text-align:center}.offer-layout>.section-heading .eyebrow{justify-content:center}.offer-layout>.section-heading p{margin-inline:auto}.offer-module-list{max-width:650px;margin-inline:auto;text-align:left}.offer-price-card{width:min(100%,650px);margin-inline:auto}}
 @media(max-width:600px){.testimonials-section{padding:65px 0}.testimonial-card{width:300px;padding:23px;min-height:270px}.testimonial-track{animation-duration:42s}.offer-section{padding:65px 0}.offer-module-list{grid-template-columns:1fr}.offer-price-card{padding:27px 22px}.offer-price-card h3{font-size:26px}.offer-price-placeholder strong{font-size:24px}}
 @media(prefers-reduced-motion:reduce){.testimonial-track{animation:none}}
+
+
+/* Ajustes de acabamento solicitados */
+.english-hero .hero-copy{align-items:center;text-align:center}
+.english-hero .hero-main-eyebrow{display:block;width:100%;text-align:center;justify-content:center;margin-inline:auto;letter-spacing:1.5px}
+.english-hero .hero-visual{position:relative}
+.hero-photo-caption,.hello-note,.world-note,.hero-side-label,.hero-star,.hero-bottom-line{display:none!important}
+.hero-values{display:none!important}
+.benefits-strip{margin:0}
+.modules-section{padding-top:68px!important;padding-bottom:68px!important}
+.modules-heading{max-width:850px;margin:0 auto 38px!important;text-align:center!important}
+.modules-heading p{max-width:690px;margin:18px auto 0!important;text-align:center}
+.module-marquee{width:100vw!important;max-width:none!important;margin-left:calc(50% - 50vw)!important;padding:14px 0 24px!important;overflow:hidden!important}
+.module-marquee-track{padding:0 4vw;gap:22px;animation-duration:42s!important}
+.module-marquee .module-card{flex:0 0 330px;min-width:0}
+.module-marquee .module-card:first-child{margin-left:0}
+.testimonials-section{padding:68px 0!important}
+.testimonials-section .section-heading{margin-bottom:28px!important}
+.testimonial-marquee{width:100vw!important;max-width:none!important;margin-left:calc(50% - 50vw)!important;padding:8px 0 18px!important;overflow:hidden!important}
+.testimonial-track{padding:0 4vw;gap:20px;animation-duration:27s!important}
+.testimonial-card{flex:0 0 350px}
+.testimonial-marquee:hover .testimonial-track{animation-play-state:running!important}
+.quiz-section{background:linear-gradient(135deg,#eaf1fb 0%,#fff 100%)!important;color:#14233d!important;padding-block:66px!important}
+.quiz-copy{color:#14233d!important}
+.quiz-copy .eyebrow{color:#2456a0!important}
+.quiz-copy h2{color:#14233d!important;text-shadow:none!important;opacity:1!important}
+.quiz-copy h2 em{color:#d92f45!important}
+.quiz-copy>p,.quiz-copy .fine-print{color:#52627b!important;opacity:1!important}
+.quiz-card{background:#fff!important;border:1px solid #d7e1ef!important}
+.resource-grid article .resource-index{display:none!important}
+.offer-section{padding:68px 0!important}
+.offer-price-placeholder{gap:9px}
+.offer-price-placeholder del{font-size:17px;color:#c6d5e9;text-decoration-thickness:2px}
+.offer-price-placeholder strong{font-size:clamp(28px,3vw,38px);color:#fff;line-height:1.2}
+.offer-buy-button,.offer-buy-button:disabled{background:#e12e43!important;color:#fff!important;opacity:1!important;filter:none!important;box-shadow:0 9px 22px rgba(225,46,67,.22)!important;cursor:not-allowed}
+.offer-buy-button:disabled:hover{background:#e12e43!important;transform:none!important}
+.offer-checkout-note{color:#e4edf9!important}
+.english-section{padding-top:68px;padding-bottom:68px}
+.identification,.method-section,.possibilities-section,.resources-section,.faq-section{padding-top:68px!important;padding-bottom:68px!important}
+.section-end-cta{margin-top:28px!important}
+@media(max-width:800px){
+ .english-hero .hero-main-eyebrow{font-size:10px;line-height:1.6;letter-spacing:1px}
+ .module-marquee-track{gap:15px;animation-duration:38s!important}
+ .module-marquee .module-card{flex-basis:82vw}
+ .testimonial-track{animation-duration:23s!important}
+ .testimonial-card{flex-basis:300px}
+ .english-section,.identification,.method-section,.possibilities-section,.resources-section,.faq-section{padding-top:48px!important;padding-bottom:48px!important}
+ .modules-section,.testimonials-section,.offer-section{padding-top:50px!important;padding-bottom:50px!important}
+ .quiz-section{padding-block:50px!important}
+}
+@media(prefers-reduced-motion:reduce){.module-marquee-track,.testimonial-track{animation:none!important}}
