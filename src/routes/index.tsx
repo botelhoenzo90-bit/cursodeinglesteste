@@ -22,14 +22,14 @@ const modules = [
 ];
 const navigation = [['O curso', '#curso'], ['Sua jornada', '#modulos'], ['Método', '#metodo'], ['Teste seu nível', '#quiz']] as const;
 const faqs = [
-  ['Posso começar sem saber nada de inglês'?, 'Sim, a proposta da trilha começa pelos fundamentos e evolui gradualmente. O quiz pode ajudar a identificar um ponto de partida, mas não substitui uma avaliação completa.'],
-  ['Como será o acesso ao curso'?, 'A plataforma, o período de acesso e a disponibilidade do conteúdo devem ser confirmados nas informações oficiais de matrícula. Não há promessa de acesso vitalício.'],
-  ['Preciso estudar todos os dias'?, 'A consistência ajuda mais do que a pressa. Escolha uma rotina possível para você e reserve momentos para revisar e praticar. Não há um prazo universal para dominar o idioma.'],
-  ['Posso estudar no celular ou no computador'?, 'Esta página e o quiz funcionam no celular, no tablet e no computador. Os dispositivos e requisitos da plataforma de aulas serão informados antes da matrícula.'],
-  ['Quais conteúdos fazem parte da jornada'?, 'A trilha demonstrativa apresenta vocabulário, gramática, pronúncia, escuta e comunicação, do básico ao avançado, com situações de viagem, trabalho e cultura. O programa final será confirmado na matrícula.'],
-  ['O quiz certifica meu nível de inglês'?, 'Não. É uma avaliação breve e indicativa de leitura, vocabulário e gramática. Não avalia fala ou compreensão de áudio e não fornece certificação oficial.'],
-  ['Como posso me matricular e consultar os valores'?, 'O investimento promocional é de R$ 497,00, em vez de R$ 997,00, com opção de parcelamento em até 12 vezes no cartão. O botão de compra será ativado assim que o link oficial de pagamento for configurado.'],
-  ['Quem será o instrutor'?, 'A apresentação da equipe e suas qualificações serão disponibilizadas nas informações oficiais do curso. Esta página apresenta a proposta de aprendizagem sem atribuir nomes ou credenciais não confirmados.'],
+  ['Posso começar sem saber nada de inglês?', 'Sim, a proposta da trilha começa pelos fundamentos e evolui gradualmente. O quiz pode ajudar a identificar um ponto de partida, mas não substitui uma avaliação completa.'],
+  ['Como será o acesso ao curso?', 'A plataforma, o período de acesso e a disponibilidade do conteúdo devem ser confirmados nas informações oficiais de matrícula. Não há promessa de acesso vitalício.'],
+  ['Preciso estudar todos os dias?', 'A consistência ajuda mais do que a pressa. Escolha uma rotina possível para você e reserve momentos para revisar e praticar. Não há um prazo universal para dominar o idioma.'],
+  ['Posso estudar no celular ou no computador?', 'Esta página e o quiz funcionam no celular, no tablet e no computador. Os dispositivos e requisitos da plataforma de aulas serão informados antes da matrícula.'],
+  ['Quais conteúdos fazem parte da jornada?', 'A trilha demonstrativa apresenta vocabulário, gramática, pronúncia, escuta e comunicação, do básico ao avançado, com situações de viagem, trabalho e cultura. O programa final será confirmado na matrícula.'],
+  ['O quiz certifica meu nível de inglês?', 'Não. É uma avaliação breve e indicativa de leitura, vocabulário e gramática. Não avalia fala ou compreensão de áudio e não fornece certificação oficial.'],
+  ['Como posso me matricular e consultar os valores?', 'O investimento promocional é de R$ 497,00, em vez de R$ 997,00, com opção de parcelamento em até 12 vezes no cartão. O botão de compra será ativado assim que o link oficial de pagamento for configurado.'],
+  ['Quem será o instrutor?', 'A apresentação da equipe e suas qualificações serão disponibilizadas nas informações oficiais do curso. Esta página apresenta a proposta de aprendizagem sem atribuir nomes ou credenciais não confirmados.'],
 ];
 function Brand({footer = false}: {footer?: boolean}) { return <a className={`english-brand ${footer ? 'footer-brand' : ''}`} href="#inicio" aria-label="Curso de Inglês — início"><span className="brand-symbol" aria-hidden="true"><Star size={20} fill="currentColor" /><i /><i /></span><span>Curso de <strong>Inglês<span className="brand-period">.</span></strong></span></a>; }
 function ModuleCarousel() {
