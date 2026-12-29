@@ -64,3 +64,62 @@
 .enrollment-card .english-button{background:#d92f45}
 .english-section:nth-of-type(even):not(.modules-section):not(.quiz-section):not(.enrollment-section){background-color:#f5f8fd}
 @media(max-width:600px){.module-marquee{padding-left:0;padding-right:0}.module-marquee-track{filter:none}.guarantee-section{padding:60px 0}}
+
+
+/* Final layout corrections: header, crisp quiz, clean modules and new sales sections */
+.english-header .header-cta{white-space:nowrap;flex:0 1 auto;max-width:190px;padding:11px 15px;font-size:11px;line-height:1.25;text-align:center}
+@media(max-width:900px){.english-header .header-cta{max-width:155px;padding:10px 11px;font-size:10px}.header-inner{gap:12px}.desktop-nav{gap:14px}}
+@media(max-width:600px){.english-header .header-cta{max-width:132px;padding:9px 10px;font-size:9px}.english-brand strong{font-size:21px}.brand-symbol{width:36px;height:38px}.header-inner{height:72px}}
+.module-marquee{overflow:hidden!important;mask:none!important;-webkit-mask:none!important}
+.module-marquee-track{filter:none!important;box-shadow:none!important}
+.module-marquee .module-card{filter:none!important;box-shadow:none!important}
+.module-marquee .module-card *{filter:none!important}
+.quiz-section{background:#f3f7fd!important;filter:none!important;backdrop-filter:none!important}
+.quiz-section:before,.quiz-section:after,.quiz-card:before,.quiz-card:after{filter:none!important;backdrop-filter:none!important}
+.quiz-card{background:#fff!important;filter:none!important;backdrop-filter:none!important}
+.quiz-top span{letter-spacing:.6px}
+.profile-question .quiz-top span:last-child{display:none}
+.profile-question .option-letter{display:none}
+.testimonials-section{background:#f4f7fc;padding:100px 0;overflow:hidden}
+.testimonials-section .section-heading{margin-bottom:42px}
+.testimonial-marquee{width:100%;overflow:hidden;padding:8px 0 18px}
+.testimonial-track{display:flex;gap:20px;width:max-content;animation:testimonial-belt 48s linear infinite}
+.testimonial-marquee:hover .testimonial-track{animation-play-state:running}
+.testimonial-card{width:350px;min-height:255px;padding:27px;background:#fff;border:1px solid #dce5f1;border-radius:14px;display:flex;flex-direction:column;align-items:flex-start;box-shadow:none!important}
+.testimonial-stars{color:#e5a326;font-size:22px;letter-spacing:3px;line-height:1.2}
+.testimonial-example{font-size:8px;letter-spacing:1px;font-weight:800;color:#9a5360;margin-top:13px}
+.testimonial-card>p{font-size:15px;line-height:1.8;color:#40516b;margin-top:14px}
+.testimonial-person{display:flex;align-items:center;gap:11px;margin-top:auto;padding-top:20px}
+.testimonial-avatar{width:39px;height:39px;border-radius:50%;display:grid;place-items:center;background:#e6effc;color:#214f91;font-weight:800}
+.testimonial-person strong,.testimonial-person small{display:block}
+.testimonial-person strong{font-size:13px;color:#14233d}
+.testimonial-person small{font-size:11px;color:#718099;margin-top:2px}
+@keyframes testimonial-belt{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.offer-section{background:#fff;padding:105px 0}
+.offer-layout{display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:65px}
+.offer-layout>.section-heading{text-align:left}
+.offer-layout>.section-heading .eyebrow{justify-content:flex-start}
+.offer-layout>.section-heading p{margin-left:0;margin-right:0}
+.offer-module-list{display:grid;grid-template-columns:1fr 1fr;gap:12px 18px;margin-top:30px}
+.offer-module{display:flex;align-items:flex-start;gap:9px;font-size:13px;font-weight:650;color:#344762}
+.offer-module svg{flex:0 0 auto;color:#218765;margin-top:2px}
+.offer-price-card{background:linear-gradient(145deg,#102b55,#1b477e);color:#fff;border-radius:18px;padding:36px;box-shadow:0 20px 55px rgba(16,43,85,.14)}
+.offer-price-card .mini-label{color:#b9d6ff}
+.offer-price-card h3{font-size:30px;margin:15px 0 23px}
+.offer-includes-title{font-size:15px;font-weight:800;margin-bottom:12px!important}
+.offer-price-card ul{list-style:none;padding:0;margin:0;display:grid;gap:11px}
+.offer-price-card li{display:flex;gap:10px;align-items:flex-start;font-size:13px;color:#e6effc}
+.offer-price-card li svg{color:#9ee1c5;flex:0 0 auto}
+.offer-price-placeholder{border-top:1px solid rgba(255,255,255,.2);margin-top:25px;padding-top:22px;display:flex;flex-direction:column;gap:7px}
+.offer-price-placeholder>span{font-size:9px;letter-spacing:1.7px;color:#b9d6ff;font-weight:800}
+.offer-price-placeholder strong{font:800 27px 'Manrope',sans-serif}
+.offer-price-placeholder small{font-size:11px;color:#d7e5f7;line-height:1.5}
+.offer-buy-button{width:100%;margin-top:22px;justify-content:center}
+.offer-buy-button:disabled{opacity:.72;cursor:not-allowed;box-shadow:none}
+.offer-checkout-note{display:block;text-align:center;font-size:10px;color:#d7e5f7;margin-top:12px}
+.guarantee-section{padding:70px 0}
+.faq-section{background:#f5f8fd}
+.faq-section .section-heading .eyebrow{justify-content:center}
+@media(max-width:850px){.offer-layout{grid-template-columns:1fr;gap:35px}.offer-layout>.section-heading{text-align:center}.offer-layout>.section-heading .eyebrow{justify-content:center}.offer-layout>.section-heading p{margin-inline:auto}.offer-module-list{max-width:650px;margin-inline:auto;text-align:left}.offer-price-card{width:min(100%,650px);margin-inline:auto}}
+@media(max-width:600px){.testimonials-section{padding:65px 0}.testimonial-card{width:300px;padding:23px;min-height:270px}.testimonial-track{animation-duration:42s}.offer-section{padding:65px 0}.offer-module-list{grid-template-columns:1fr}.offer-price-card{padding:27px 22px}.offer-price-card h3{font-size:26px}.offer-price-placeholder strong{font-size:24px}}
+@media(prefers-reduced-motion:reduce){.testimonial-track{animation:none}}
