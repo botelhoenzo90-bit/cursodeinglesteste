@@ -1,26 +1,17 @@
-# Sindkrei
+# Curso de Inglês
 
-crie uma página vazia e publique
+Página de apresentação premium de um curso completo de inglês, com trilha demonstrativa de 12 módulos e quiz indicativo sem cadastro.
 
-This project was built with [Lovable](https://lovable.dev).
+Site: https://cursodeinglesteste.lovable.app
 
-**Live app**: https://sindkrei.lovable.app
-
-## Build with Lovable
-
-Continue developing this project in the [Lovable editor](https://lovable.dev/projects/258e2f35-d6ee-41d5-bdb6-9eb8a77851a8).
-
-- **Ship faster**: describe what you want to build and Lovable handles the code.
-- **Stay in sync**: every change made in Lovable is committed straight to this repository.
-- **Full ownership**: this code is yours. Push to `main` on GitHub and your changes sync back into Lovable, ready for your next prompt.
-
-## Development
-
-Prefer working locally? You need Node.js and npm — [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
+## Desenvolvimento
 
 ```sh
-git clone <this-repository-url>
-cd <repository-name>
-npm i
-npm run dev
+bun install
+bun run dev
+bun run test --maxWorkers=2
 ```
+
+O projeto usa TanStack Start e React. Os estilos da página ficam em `src/landing.css`, e a paleta compartilhada em `src/styles.css`.
+
+O canal real de matrícula e as condições comerciais ainda precisam ser fornecidos. A página não utiliza checkout ou contato de outro produto.

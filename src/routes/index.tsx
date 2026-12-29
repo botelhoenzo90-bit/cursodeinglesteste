@@ -1,261 +1,85 @@
-import { createFileRoute } from "@tanstack/react-router";
-import { useState } from "react";
-import landingCss from "../landing.css?url";
-import {
-  ArrowRight, Award, BookOpen, Check, ChevronDown, ChevronLeft,
-  ChevronRight, FileCheck2, Headphones, MessageCircle, ShieldCheck,
-  Sparkles, Video, BookMarked, ClipboardCheck, Layers3, TrendingUp, Instagram, Youtube, Copy
-} from "lucide-react";
-import jaquelinePhoto from "@/assets/testimonials/jaqueline.png.asset.json";
-import sueliPhoto from "@/assets/testimonials/sueli.png.asset.json";
-import jesleyPhoto from "@/assets/testimonials/jesley.png.asset.json";
-import vivianePhoto from "@/assets/testimonials/viviane.png.asset.json";
-import neidePhoto from "@/assets/testimonials/neide.png.asset.json";
-import waldileidyPhoto from "@/assets/testimonials/waldileidy.png.asset.json";
-import hevillaPhoto from "@/assets/testimonials/hevilla.png.asset.json";
-import alynePhoto from "@/assets/testimonials/alyne.png.asset.json";
-import gilsonPhoto from "@/assets/testimonials/gilson.png.asset.json";
-import luizaPhoto from "@/assets/testimonials/luiza.png.asset.json";
-import deboraPhoto from "@/assets/testimonials/debora.png.asset.json";
-import luisPhoto from "@/assets/testimonials/luis.png.asset.json";
-import isabelaPhoto from "@/assets/testimonials/isabela.png.asset.json";
-import daviPhoto from "@/assets/testimonials/davi.png.asset.json";
-import biancaPhoto from "@/assets/testimonials/bianca.png.asset.json";
-import victorPhoto from "@/assets/testimonials/victor.png.asset.json";
-import alunaAprovadaPhoto from "@/assets/testimonials/aluna-aprovada.jpeg.asset.json";
-import depoimentoVideo1 from "@/assets/testimonials/depoimento-video-1.mp4.asset.json";
-import depoimentoVideo2 from "@/assets/testimonials/depoimento-video-2.mp4.asset.json";
-import depoimentoVideoPoster1 from "@/assets/testimonials/depoimento-video-1.jpg.asset.json";
-import depoimentoVideoPoster2 from "@/assets/testimonials/depoimento-video-2.jpg.asset.json";
-import sindkreiLogo from "@/assets/sindkrei-logotipo-branco.png.asset.json";
-import heroPhoto from "@/assets/sindkrei-apresentacao.jpg.asset.json";
-import professorPhoto from "@/assets/sindkrei-professor.jpg.asset.json";
-import whatsappIcon from "@/assets/whatsapp-flutuante.png.asset.json";
-import modulo00 from "@/assets/modules/modulo-00.png.asset.json";
-import modulo01 from "@/assets/modules/modulo-01.png.asset.json";
-import modulo02 from "@/assets/modules/modulo-02.png.asset.json";
-import modulo03 from "@/assets/modules/modulo-03.png.asset.json";
-import modulo04 from "@/assets/modules/modulo-04.png.asset.json";
-import modulo05 from "@/assets/modules/modulo-05.png.asset.json";
-import modulo06 from "@/assets/modules/modulo-06.webp.asset.json";
-import modulo07 from "@/assets/modules/modulo-07.png.asset.json";
-import modulo08 from "@/assets/modules/modulo-08.png.asset.json";
-import modulo09 from "@/assets/modules/modulo-09.png.asset.json";
-import modulo10 from "@/assets/modules/modulo-10.png.asset.json";
-import modulo11 from "@/assets/modules/modulo-11.png.asset.json";
-import modulo12 from "@/assets/modules/modulo-12.png.asset.json";
-import modulo13 from "@/assets/modules/modulo-13.png.asset.json";
-import modulo14 from "@/assets/modules/modulo-14.png.asset.json";
-import extraExcecao from "@/assets/modules/extra-excecao-pre-executividade.png.asset.json";
-import extraHabeasCorpus from "@/assets/modules/extra-habeas-corpus.png.asset.json";
-import extraAcaoAnulatoria from "@/assets/modules/extra-acao-anulatoria.png.asset.json";
-import extraAcaoCumprimento from "@/assets/modules/extra-acao-de-cumprimento.png.asset.json";
-import extraAcaoMonitória from "@/assets/modules/extra-acao-monitoria.png.asset.json";
+import { createFileRoute, useHydrated } from '@tanstack/react-router';
+import { useCallback, useEffect, useState } from 'react';
+import useEmblaCarousel from 'embla-carousel-react';
+import { ArrowRight, ArrowUpRight, BookOpen, Check, ChevronLeft, ChevronRight, Headphones, MessageCircle, Globe2, Plane, Play, Sparkles, Star, BriefcaseBusiness, Mic, Compass, MonitorPlay, GraduationCap, Menu, X, Layers, Film, Heart, MoveRight } from 'lucide-react';
+import landingCss from '../landing.css?url';
+import student from '@/assets/english/student-new-york.jpg.asset.json';
+import journey from '@/assets/english/new-york-journey.jpg.asset.json';
+import { EnglishQuiz } from '@/components/EnglishQuiz';
 
-const checkout = "https://pay.hotmart.com/I101592829Y?bid=1794590905103";
-const whatsapp = "https://wa.me/556186194180?text=Ol%C3%A1%21%20Quero%20saber%20mais%20sobre%20a%20Mentoria%202%C2%AA%20Fase%20OAB%20-%20Direito%20do%20Trabalho";
-
-type ModuleItem = { n: string; title: string; detail: string; free?: boolean; extra?: boolean };
-const modules: ModuleItem[] = [
-  { n: "00", title: "Módulo Introdutório", detail: "Aula inaugural gratuita" },
-  { n: "01", title: "Reclamação Trabalhista", detail: "Estrutura, fundamentos e pedidos" },
-  { n: "02", title: "Contestação c/c Reconvenção", detail: "Defesa estratégica na prática" },
-  { n: "03", title: "Recurso Ordinário", detail: "Construção da peça recursal" },
-  { n: "04", title: "Recurso de Revista", detail: "Técnica e requisitos" },
-  { n: "05", title: "Contrarrazões", detail: "Resposta recursal com método" },
-  { n: "06", title: "Agravo de Instrumento", detail: "Hipóteses e estrutura" },
-  { n: "07", title: "Embargos à Execução e Impugnação à Liquidação", detail: "Atuação na fase executiva" },
-  { n: "08", title: "Embargos de Terceiros", detail: "Proteção de bens e direitos" },
-  { n: "09", title: "Agravo de Petição", detail: "Recursos na execução trabalhista" },
-  { n: "10", title: "Ação de Consignação em Pagamento", detail: "Cabimento e elaboração" },
-  { n: "11", title: "Inquérito para Apuração de Falta Grave", detail: "Procedimento e fundamentos" },
-  { n: "12", title: "Mandado de Segurança", detail: "Medida constitucional na prática" },
-  { n: "13", title: "Ação Rescisória", detail: "Hipóteses e requisitos" },
-  { n: "14", title: "Recurso Adesivo", detail: "Estratégia recursal" },
-  { n: "E1", title: "Exceção de Pré-Executividade", detail: "Aula extra", extra: true },
-  { n: "E2", title: "Habeas Corpus", detail: "Aula extra", extra: true },
-  { n: "E3", title: "Ação Anulatória", detail: "Aula extra", extra: true },
-  { n: "E4", title: "Ação de Cumprimento", detail: "Aula extra", extra: true },
-  { n: "E5", title: "Ação Monitória", detail: "Aula extra", extra: true },
+const modules = [
+  { title: 'Fundamentos do Inglês', description: 'Primeiras palavras, apresentações e estruturas para começar com uma base sólida.', level: 'BÁSICO', icon: BookOpen, art: 'Hello!', caption: 'EVERY JOURNEY STARTS HERE' },
+  { title: 'Vocabulário Essencial', description: 'Palavras e expressões que fazem parte da sua rotina, em contextos que fazem sentido.', level: 'BÁSICO', icon: Layers, art: 'Your world.', caption: 'WORDS THAT CONNECT' },
+  { title: 'Gramática na Prática', description: 'Construa frases e entenda como o idioma funciona, sem decorar regras isoladas.', level: 'BÁSICO', icon: Sparkles, art: 'Make it simple.', caption: 'A STRONG FOUNDATION' },
+  { title: 'Pronúncia e Escuta', description: 'Reconheça sons, treine seu ouvido e descubra como as palavras se conectam.', level: 'BÁSICO', icon: Headphones, art: 'Listen up.', caption: 'TUNE INTO ENGLISH' },
+  { title: 'Conversação do Dia a Dia', description: 'Pratique diálogos, perguntas e respostas para conversas da vida real.', level: 'BÁSICO → INTERMEDIÁRIO', icon: MessageCircle, art: 'Let’s talk.', caption: 'REAL CONVERSATIONS' },
+  { title: 'Situações Reais e Viagens', description: 'Do aeroporto ao restaurante: explore o mundo com mais autonomia.', level: 'INTERMEDIÁRIO', icon: Plane, art: 'Next stop.', caption: 'YOUR PASSPORT TO THE WORLD' },
+  { title: 'Inglês para Trabalho', description: 'E-mails, reuniões e apresentações: comunicação para sua vida profissional.', level: 'INTERMEDIÁRIO', icon: BriefcaseBusiness, art: 'Think bigger.', caption: 'OPEN NEW DOORS' },
+  { title: 'Filmes, Séries e Músicas', description: 'Entenda expressões e aproxime seu aprendizado da cultura que você gosta.', level: 'INTERMEDIÁRIO', icon: Film, art: 'Now playing.', caption: 'ENGLISH BEYOND THE BOOKS' },
+  { title: 'Tempos Verbais e Estruturas', description: 'Conecte passado, presente e futuro para contar histórias com clareza.', level: 'INTERMEDIÁRIO', icon: Compass, art: 'Connect it.', caption: 'PAST. PRESENT. POSSIBILITIES.' },
+  { title: 'Conversação Intermediária', description: 'Desenvolva opiniões, conte experiências e mantenha conversas mais completas.', level: 'INTERMEDIÁRIO', icon: Mic, art: 'Find your voice.', caption: 'SAY WHAT YOU MEAN' },
+  { title: 'Inglês Avançado', description: 'Explore nuances, expressões e estruturas para uma comunicação mais precisa.', level: 'AVANÇADO', icon: GraduationCap, art: 'Go beyond.', caption: 'TAKE IT TO THE NEXT LEVEL' },
+  { title: 'Fluência e Comunicação', description: 'Integre seu conhecimento e desenvolva autonomia com prática consistente.', level: 'AVANÇADO', icon: Globe2, art: 'The world is yours.', caption: 'KEEP THE CONVERSATION GOING' },
 ];
-const modulePhotos: Record<string, string> = {
-  "00": modulo00.url,
-  "01": modulo01.url,
-  "02": modulo02.url,
-  "03": modulo03.url,
-  "04": modulo04.url,
-  "05": modulo05.url,
-  "06": modulo06.url,
-  "07": modulo07.url,
-  "08": modulo08.url,
-  "09": modulo09.url,
-  "10": modulo10.url,
-  "11": modulo11.url,
-  "12": modulo12.url,
-  "13": modulo13.url,
-  "14": modulo14.url,
-  "E1": extraExcecao.url,
-  "E2": extraHabeasCorpus.url,
-  "E3": extraAcaoAnulatoria.url,
-  "E4": extraAcaoCumprimento.url,
-  "E5": extraAcaoMonitória.url,
-};
-const extras = ["Exceção de Pré-Executividade", "Habeas Corpus", "Ação Monitória", "Ação de Cumprimento", "Ação Anulatória"];
-const testimonials = [["JAQUELINE","A minha experiência com o professor Sindkrei foi um divisor de águas na minha vida. Aulas dinâmicas e pontuais, sem inventar a roda. Sempre revisando conteúdo com pontos estratégicos. Material didático, atualizado, limpo e sucinto. Sindkrei + dedicação do aluno = aprovação na segunda fase."],["SUELI","Minha tão sonhada aprovação na OAB tem um significado ainda mais especial por ter contado com a mentoria do Professor Sindkrei, na 2ª fase em Direito do Trabalho! Sua dedicação, didática excepcional e orientações certeiras foram fundamentais nessa conquista. Mais do que ensinar o conteúdo, sua mentoria transmite confiança e segurança para enfrentar esse grande desafio. Minha eterna gratidão, professor! Você fez parte da realização de um dos maiores sonhos da minha vida profissional. Recomendo de olhos fechados!"],["JESLEY","Com a didática excepcional do Professor Sindkrei no curso de Direito do Trabalho, superei todas as minhas dificuldades e aprendi do zero a dominar as peças. Suas aulas detalhadas e focadas no que realmente importa foram fundamentais para a minha segurança na prova. Graças à sua dedicação e excelente método de ensino, conquistei a tão sonhada aprovação na OAB."],["VIVIANE","Professor, fui aprovada na OAB na segunda fase em Direito do Trabalho e quero agradecer por ter feito parte dessa conquista! Seus ensinamentos foram muito importantes na minha preparação e me ajudaram a chegar mais confiante à prova. Muito obrigada pela dedicação e por compartilhar seu conhecimento!"],["NEIDE","Meu nome é Neide Aparecida da C. Santos estudei com o professor Sindkrei no Curso Explicando Direito (Preparatório para OAB – 1ª e 2ª Fases). Eu e minhas irmãs, Georgina e Georgette, fomos aprovadas na OAB graças à sua dedicação e responsabilidade em sala de aula. Considero o professor uma grande referência no ensino do Direito do Trabalho, pois domina a CLT e transforma temas complexos em explicações claras e práticas. Sua Didática inspira os alunos a compreenderem a legislação com rigor técnico e senso crítico. Sem dúvida, é um mestre comprometido com a formação de profissionais éticos e bem preparados."],["WALDILEIDY","O professor Sindkey faz parte da minha história como advogada. Foi por meio de suas aulas que conquistei a tão sonhada aprovação na OAB. Com uma técnica imprescindível, ele é didático, objetivo e pedagógico, e ensina com muita clareza e afinco. Ele trabalha com o que gosta e, para ele, a nossa conquista também é sua. Estudei com ele na primeira e na segunda fase. Fui aprovada na segunda fase elaborando uma contestação trabalhista, peça que aprendi com ele. Só tenho a agradecer por ter contribuído para a profissional que sou hoje."],["HEVILLA","Minha experiência com o professor Sindkrei foi extremamente positiva! Sua didática, conhecimento técnico e comprometimento fizeram toda a diferença na minha preparação para a segunda fase da OAB em Direito do Trabalho. Foi uma experiência que contribuiu não apenas para minha preparação, mas também para minha confiança e segurança na prova. Recomendo seu trabalho a todos que buscam uma preparação consistente, direcionada e de qualidade!!!"],["ALYNE","Estudar com o professor Sindkrei foi uma experiência incrível! Além de aprender conteúdos que não tive a oportunidade de aprofundar nem mesmo durante a faculdade, as aulas são leves, dinâmicas e divertidas, o que torna todo o processo muito mais agradável. Ele transmite segurança, confiança e nos prepara não apenas com conhecimento, mas também com a tranquilidade necessária para enfrentar a segunda fase. Foi um privilégio contar com seu apoio e aprender com um professor tão dedicado. Recomendo de olhos fechados!"],["GILSON","O direito do trabalho se torna fácil com as aulas do Professor Sid, pude aprender e gostar da matéria, a explicação é passada com muita maestria, de forma prática e didática, sou muito grato pelos ensinamentos e pela amizade."],["LUIZA","Olá, professor Sidy! Muito obrigada por suas aulas excelentes! Sua didática dinâmica, clareza e domínio do conteúdo tornaram o aprendizado leve e prazeroso. Suas aulas contribuíram muito para minha aprovação na OAB. Minha gratidão por compartilhar seu conhecimento com tanta dedicação. Você faz a diferença!"],["DÉBORA","Professor Sindkrei, minha gratidão por todo o conhecimento compartilhado, pela dedicação, atenção e generosidade em ensinar. Sua didática, o material impecável e, sobretudo, sua preocupação genuína com o aprendizado dos alunos fizeram toda a diferença na minha trajetória. Foi um privilégio ter sido sua aluna e aprender com alguém que exerce a docência com tanto compromisso e amor. Muito obrigada por ter contribuído tanto para minha caminhada! Levo comigo não apenas seus ensinamentos, mas também minha admiração e carinho. Desejo-lhe muito sucesso e que continue inspirando tantos outros alunos. Um grande abraço!"],["LUIS","Fui aprovado de primeira na 2ª fase da OAB em Direito do Trabalho, no 46º Exame, após o curso do professor Sindkrei Oliveira! Antes, eu havia estudado em outro cursinho e não consegui passar. Com ele, a didática é muito boa e os simulados também são excelentes: aprendi a ir direto ao ponto e a montar as peças do jeito que a banca cobra. Recomendo muito!"],["ISABELA","Com certeza devo muito a esse professor, minha aprovação na segunda fase foi muito desafiadora mas valeu cada esforço, e estudar com o Sind me fez crescer muito, ótimos materiais de estudos que me fez ter muito confiança até minha aprovação. Veleu muito apena. Obrigada professor!!"],["DAVI","Ter estudado com o professor SINDKREI, foi um fator decisivo para conquista da minha aprovação no exame da OAB, pois possui uma didática excelente para aqueles que não conseguem estudar sozinho."],["BIANCA","Ser aprovado na 2ª fase da OAB exige técnica, preparo e confiança, e o auxílio do professor Sindkrei foi fundamental para a minha aprovação. Sua didática impecável, os feedbacks precisos na elaboração das peças e o suporte constante fizeram toda a diferença na minha trajetória. Essa monitoria oferece um direcionamento real e eficiente até a conquista da tão sonhada aprovação!"],["VICTOR","Passei na OAB! Depois de realizar o curso preparatório em Direito do Trabalho com o professor Sindkrei, nunca tive dúvidas de que essa seria a melhor escolha. Seu conhecimento e domínio da matéria me transmitiram toda a segurança de que eu precisava. Ele me proporcionou uma experiência completa."],["ALUNA APROVADA","O método, a didática e o carisma do professor Sindkrei me deram segurança para a prova. Sua dedicação foi essencial para minha aprovação na 2ª fase da OAB. Sou muito grata por tudo! ❤️"]];
-const testimonialPhotos = [
-  jaquelinePhoto.url, sueliPhoto.url, jesleyPhoto.url, vivianePhoto.url,
-  neidePhoto.url, waldileidyPhoto.url, hevillaPhoto.url, alynePhoto.url,
-  gilsonPhoto.url, luizaPhoto.url, deboraPhoto.url, luisPhoto.url,
-  isabelaPhoto.url, daviPhoto.url, biancaPhoto.url, victorPhoto.url,
-  alunaAprovadaPhoto.url,
-];
-const videoTestimonials = [
-  { src: depoimentoVideo1.url, poster: depoimentoVideoPoster1.url, label: "Depoimento em vídeo 1" },
-  { src: depoimentoVideo2.url, poster: depoimentoVideoPoster2.url, label: "Depoimento em vídeo 2" },
-];
+const navigation = [['O curso', '#curso'], ['Sua jornada', '#modulos'], ['Método', '#metodo'], ['Teste seu nível', '#quiz']] as const;
 const faqs = [
-  ["Para qual área é a mentoria?", "A preparação é direcionada à 2ª fase do Exame da OAB na área de Direito do Trabalho."],
-  ["O que está incluído na preparação?", "Você terá acesso à aula inaugural gratuita, 14 módulos de aulas, módulo extra com 5 aulas bônus, roteiros exclusivos, lives semanais, 3 simulados com correção individualizada e acervo de peças práticas e questões subjetivas."],
-  ["Existe uma aula gratuita?", "Sim. O Módulo Introdutório é uma aula inaugural gratuita para você conhecer a proposta e começar sua preparação."],
-  ["Como funcionam os simulados?", "São 3 simulados com correção individualizada das peças e respostas, com análise para ajudar você a alinhar a escrita ao espelho de correção da FGV."],
-  ["Existem aulas ao vivo?", "Sim. A mentoria conta com lives semanais para aprofundamento, direcionamento e esclarecimento de dúvidas."],
-  ["Qual é o investimento na mentoria?", "O valor é R$ 997,80, em até 6 parcelas de R$ 166,30 no cartão. Ex-alunos têm 30% de desconto e pagamentos à vista têm 20% de desconto. Consulte a equipe para confirmar as condições de pagamento."],
-   ["Como faço minha inscrição?", "Acesse o botão de inscrição para conferir as condições e concluir sua matrícula na mentoria."],
-  ["Como funciona a garantia de 7 dias?", "A oferta informa garantia de 7 dias. As condições e orientações aplicáveis são apresentadas no momento da contratação."],
+  ['Posso começar sem saber nada de inglês?', 'Sim, a proposta da trilha começa pelos fundamentos e evolui gradualmente. O quiz pode ajudar a identificar um ponto de partida, mas não substitui uma avaliação completa.'],
+  ['Como será o acesso ao curso?', 'A plataforma, o período de acesso e a disponibilidade do conteúdo devem ser confirmados nas informações oficiais de matrícula. Não há promessa de acesso vitalício.'],
+  ['Preciso estudar todos os dias?', 'A consistência ajuda mais do que a pressa. Escolha uma rotina possível para você e reserve momentos para revisar e praticar. Não há um prazo universal para dominar o idioma.'],
+  ['Posso estudar no celular ou no computador?', 'Esta página e o quiz funcionam no celular, no tablet e no computador. Os dispositivos e requisitos da plataforma de aulas serão informados antes da matrícula.'],
+  ['Quais conteúdos fazem parte da jornada?', 'A trilha demonstrativa apresenta vocabulário, gramática, pronúncia, escuta e comunicação, do básico ao avançado, com situações de viagem, trabalho e cultura. O programa final será confirmado na matrícula.'],
+  ['O quiz certifica meu nível de inglês?', 'Não. É uma avaliação breve e indicativa de leitura, vocabulário e gramática. Não avalia fala ou compreensão de áudio e não fornece certificação oficial.'],
+  ['Como posso me matricular e consultar os valores?', 'O canal oficial de matrícula ainda não foi disponibilizado nesta página. Preço, pagamento, acesso e demais condições deverão ser consultados quando esse canal estiver disponível.'],
+  ['Quem será o instrutor?', 'A apresentação da equipe e suas qualificações serão disponibilizadas nas informações oficiais do curso. Esta página apresenta a proposta de aprendizagem sem atribuir nomes ou credenciais não confirmados.'],
 ];
-const benefits = [
-  { icon: BookOpen, title: "Conteúdo estruturado", text: "Uma sequência didática para compreender as peças e seus fundamentos." },
-  { icon: Video, title: "Acompanhamento ao vivo", text: "Encontros para aprofundar temas, esclarecer dúvidas e manter o direcionamento." },
-  { icon: ClipboardCheck, title: "Correção com orientação", text: "Feedback individual para identificar ajustes e evoluir na construção das respostas." },
-  { icon: FileCheck2, title: "Prática direcionada", text: "Peças profissionais e questões discursivas para aplicar o conteúdo estudado." },
-];
-
-function SectionTitle({ eyebrow, title, text, light = false }: { eyebrow: string; title: string; text?: string; light?: boolean }) {
-  return <div className={`section-title ${light ? "light" : ""}`}><span className="eyebrow">{eyebrow}</span><h2>{title}</h2>{text && <p>{text}</p>}</div>;
+function Brand({footer = false}: {footer?: boolean}) { return <a className={`english-brand ${footer ? 'footer-brand' : ''}`} href="#inicio" aria-label="Curso de Inglês — início"><span className="brand-symbol" aria-hidden="true"><Star size={20} fill="currentColor" /><i /><i /></span><span>Curso de <strong>Inglês<span className="brand-period">.</span></strong></span></a>; }
+function ModuleCarousel() {
+  const [ref, api] = useEmblaCarousel({ align: 'start', containScroll: false, loop: false });
+  const [selected, setSelected] = useState(0);
+  const update = useCallback(() => setSelected(api?.selectedScrollSnap() ?? 0), [api]);
+  useEffect(() => { if (!api) return; update(); api.on('select', update); api.on('reInit', update); return () => { api.off('select', update); api.off('reInit', update); }; }, [api, update]);
+  return <div className="module-carousel" role="region" aria-roledescription="carrossel" aria-label="Módulos do curso">
+    <div className="module-viewport" ref={ref}><div className="module-track">{modules.map((m, index) => <article className={`module-card module-tone-${index % 4}`} key={m.title} role="group" aria-roledescription="slide" aria-label={`Módulo ${index + 1} de 12`}><div className="module-art"><img src={journey.url} alt="" width={1792} height={1008} loading="lazy" style={{objectPosition: `${index % 3 * 40}% center`}} /><span className="module-number">{String(index + 1).padStart(2, '0')}</span><m.icon className="module-art-icon" size={44} strokeWidth={1.2} /><div className="module-art-copy"><span>{m.caption}</span><strong>{m.art}</strong></div><span className="module-art-star">✦</span></div><div className="module-content"><span className="module-level">{m.level}</span><h3>{m.title}</h3><p>{m.description}</p><span className="module-foot">MÓDULO {String(index + 1).padStart(2, '0')} <ArrowUpRight size={18} /></span></div></article>)}</div></div>
+    <div className="carousel-bottom"><div className="carousel-position" aria-live="polite"><strong>{String(selected + 1).padStart(2, '0')}</strong><span> / 12 módulos</span></div><div className="carousel-dots">{modules.map((m, i) => <button key={m.title} aria-label={`Ir para módulo ${i + 1}`} aria-current={selected === i ? 'true' : undefined} className={selected === i ? 'active' : ''} onClick={() => api?.scrollTo(i)} />)}</div><div className="carousel-arrows"><button aria-label="Módulo anterior" disabled={selected === 0} onClick={() => api?.scrollPrev()}><ChevronLeft size={22} /></button><button aria-label="Próximo módulo" disabled={selected === 11} onClick={() => api?.scrollNext()}><ChevronRight size={22} /></button></div></div>
+  </div>;
 }
-
 function Index() {
-  const [openFaq, setOpenFaq] = useState<number | null>(0);
-  const [activeVideo, setActiveVideo] = useState(0);
-  const [couponCopied, setCouponCopied] = useState(false);
-  const copyCoupon = () => {
-    navigator.clipboard?.writeText("PAGVISTA").then(() => {
-      setCouponCopied(true);
-      setTimeout(() => setCouponCopied(false), 2200);
-    }).catch(() => setCouponCopied(false));
-  };
-  const navLinks = [["A mentoria", "#mentoria"], ["Conteúdo", "#conteudo"], ["Diferenciais", "#diferenciais"], ["Avaliações", "#avaliacoes"], ["Garantia", "#garantia"]];
-  const currentVideo = videoTestimonials[activeVideo]!;
-
-  return (
-    <main className="site-shell">
-
-
-      <section className="hero" id="inicio">
-        <div className="container"><img className="hero-brand" src={sindkreiLogo.url} alt="Sindkrei" /></div>
-        <div className="container hero-grid">
-          <div className="hero-copy">
-            <span className="hero-kicker"><i/> MENTORIA COMPLETA · 2ª FASE OAB</span>
-            <h1>Sua aprovação começa com <em>estratégia, prática e direção.</em></h1>
-            <p className="hero-sub"><strong>Direito do Trabalho com o <span className="nb">Prof. Sindkrei.</span></strong> Domine a estrutura das peças, desenvolva respostas com clareza e treine com foco no padrão de correção da FGV, com técnica, segurança e preparo para a prova.</p>
-            <div className="hero-actions">
-              <a className="btn btn-primary" href="#professor">Quero me preparar com o Prof. Sindkrei <ArrowRight size={17}/></a>
-              <a className="btn btn-outline" href="#mentoria">Conhecer a mentoria <ChevronRight size={17}/></a>
-            </div>
-            
-          </div>
-          <div className="hero-visual"><div className="hero-glow"/><img className="hero-art" src={heroPhoto.url} alt="Prof. Sindkrei, professor da Mentoria 2ª Fase OAB" fetchPriority="high" /></div>
-        </div>
-      </section>
-
-      
-
-      <section className="intro" id="mentoria"><div className="container intro-grid">
-        <div className="intro-copy intro-copy-centered"><span className="eyebrow">O desafio da 2ª fase</span><h2>Na 2ª fase, não basta saber. É preciso saber construir a resposta.</h2><p className="challenge-lead">Prepare-se para transformar conhecimento jurídico em peças e respostas bem estruturadas, com técnica, clareza e estratégia.</p><div className="pain-list">
-          {["Identificar corretamente a peça profissional e seu cabimento.","Organizar fundamentos, artigos e pedidos de forma estratégica.","Treinar a escrita jurídica com clareza e objetividade.","Compreender como alinhar sua resposta aos critérios do espelho de correção da FGV."] .map((t)=><div className="pain" key={t}><Check size={18}/>{t}</div>)}
-        </div><a className="btn btn-primary" href="#garantia">Quero conhecer a preparação <ArrowRight size={16}/></a></div>
-      </div></section>
-
-      <section className="benefits" id="diferenciais"><div className="container">
-        <SectionTitle eyebrow="Sua preparação por inteiro" title="Tudo o que você precisa para treinar com direção" text="Uma jornada organizada para sair da teoria, praticar as peças e desenvolver a escrita exigida na prova."/>
-        <div className="benefit-grid">{benefits.map(({icon:Icon,title,text})=><article className="benefit-card" key={title}><span className="benefit-icon"><Icon size={22}/></span><h3>{title}</h3><p>{text}</p></article>)}</div><div className="section-cta"><a className="btn btn-dark" href="#garantia">Quero conhecer a mentoria <ArrowRight size={16}/></a></div>
-      </div></section>
-
-      <section className="curriculum" id="conteudo"><div className="container">
-        <div className="carousel-head"><SectionTitle light eyebrow="Conteúdo programático" title="Um caminho completo pelas peças de Direito do Trabalho" text="Conheça os módulos da mentoria e veja tudo o que será trabalhado em sua preparação."/></div><div className="module-window"><div className="module-track">{[0,1].map((copy)=><div className="module-group" key={copy} aria-hidden={copy===1}>{modules.map((m)=>{const photo=modulePhotos[m.n];return photo?<article className="module-card module-card-photo" key={`${copy}-${m.n}`}><div className="module-photo-slot"><img className="module-photo" src={photo} alt={m.extra ? `Capa da aula extra: ${m.title}` : `Capa do módulo ${m.n}: ${m.title}`} loading="lazy" />{m.free&&<span className="free-label module-free-badge">Aula grátis</span>}</div></article>:<article className="module-card" key={`${copy}-${m.n}`}><div className="module-body"><div className="module-top"><span className="module-number">MÓDULO {m.n}</span>{m.free&&<span className="free-label">Aula grátis</span>}</div><div className="module-description"><h3>{m.title}</h3><p>{m.detail}</p></div></div></article>})}</div>)}</div></div>
-        <div className="extra-box"><div className="extra-intro"><span className="eyebrow">CONTEÚDO ESPECIAL · 5 AULAS</span><h3>Um módulo extra para ampliar suas possibilidades de atuação</h3><p>Conheça medidas e ações complementares que enriquecem seu repertório jurídico e ampliam sua visão prática.</p><div className="extra-counter"><strong>05</strong><span>aulas complementares</span></div></div><div className="extra-lessons">{extras.map((x,i)=><article className="extra-lesson" key={x}><span className="extra-index">0{i+1}</span><div><strong>{x}</strong><small>Conteúdo complementar</small></div><ArrowRight size={16}/></article>)}</div></div><div className="section-cta"><a className="btn btn-dark" href="#garantia">Quero conhecer a mentoria <ArrowRight size={16}/></a></div>
-      </div></section>
-
-      <section className="method-section"><div className="container"><SectionTitle eyebrow="MÉTODO DE PREPARAÇÃO" title="Da leitura do enunciado à resposta pronta para a banca." text="Uma jornada prática, organizada em etapas que se conectam para desenvolver seu raciocínio, sua escrita e sua segurança na prova."/><div className="method-grid">
-        {[["Identifique a peça","Aprenda a reconhecer a medida adequada a partir do enunciado."],["Entenda a estrutura","Organize endereçamento, fundamentos, pedidos e requisitos."],["Treine a escrita","Pratique peças e questões subjetivas com direcionamento."],["Receba correção","Entenda seus pontos de ajuste nos simulados individualizados."],["Evolua com estratégia","Aprimore sua preparação com conteúdo e acompanhamento."]].map(([t,d],i)=><article className="method-card" key={t}><span className="method-step-label">ETAPA {String(i+1).padStart(2,"0")}</span><h3>{t}</h3><p>{d}</p><span className="method-step-line"/></article>)}
-<div className="section-cta"><a className="btn btn-dark" href="#garantia">Quero conhecer a mentoria <ArrowRight size={16}/></a></div>
-      </div></div></section>
-
-      <section className="deep"><div className="container"><SectionTitle eyebrow="Mais do que videoaulas" title="Uma preparação que vai além das aulas" text="Materiais, acompanhamento e ferramentas para transformar o estudo em uma rotina mais organizada, prática e consistente."/><div className="deep-grid">
-        {[
-          [BookMarked,"Material próprio e exclusivo","Roteiros de aula para acompanhar os conteúdos e organizar seus estudos."],
-          [Layers3,"Mapas mentais e resumos","Materiais de apoio e súmulas trabalhistas indispensáveis para consulta e revisão."],
-          [Headphones,"Suporte personalizado","Acompanhamento para orientar sua jornada e ajudar a esclarecer dúvidas."],
-          [Video,"Lives semanais","Encontros ao vivo com direcionamento e resolução comentada de questões discursivas em aulas agendadas."]
-        ].map(([Icon,title,desc])=>{const I=Icon as typeof BookMarked;return <article className="deep-card" key={title as string}><span className="benefit-icon"><I size={22}/></span><div><h3>{title as string}</h3><p>{desc as string}</p></div></article>})}
-<div className="section-cta"><a className="btn btn-dark" href="#garantia">Quero conhecer a mentoria <ArrowRight size={16}/></a></div>
-      </div></div></section>
-
-      <section className="simulator"><div className="container"><div className="feedback-heading"><span className="eyebrow">PRÁTICA COM FEEDBACK</span><h2>Seu desempenho evolui quando você entende como melhorar.</h2><p>Você pratica, recebe uma análise individual e descobre exatamente onde ajustar a construção da sua resposta para se aproximar do padrão esperado pela FGV.</p></div><div className="feedback-flow"><article className="feedback-card"><span className="feedback-number">01</span><div className="feedback-icon"><FileCheck2 size={25}/></div><h3>Resolva o simulado</h3><p>Coloque em prática a identificação da peça, os fundamentos e os pedidos.</p><small>EXECUÇÃO</small></article><div className="feedback-connector"><ArrowRight size={22}/></div><article className="feedback-card featured"><span className="feedback-number">02</span><div className="feedback-icon"><ClipboardCheck size={25}/></div><h3>Receba a correção</h3><p>Sua resposta é analisada individualmente, com atenção à estrutura e à fundamentação.</p><small>ANÁLISE</small></article><div className="feedback-connector"><ArrowRight size={22}/></div><article className="feedback-card"><span className="feedback-number">03</span><div className="feedback-icon"><TrendingUp size={25}/></div><h3>Saiba como evoluir</h3><p>Entenda os ajustes necessários e leve os aprendizados para o próximo treino.</p><small>EVOLUÇÃO</small></article></div><div className="feedback-footer"><strong>3 simulados com correção individualizada</strong><a className="btn btn-primary" href="#garantia">Quero treinar com correção <ArrowRight size={16}/></a></div></div>
-      </section>
-
-      <section className="professor" id="professor"><div className="container prof-grid"><div className="prof-photo-wrap"><img className="prof-photo" src={professorPhoto.url} alt="Prof. Sindkrei de terno e braços cruzados" loading="lazy" /></div><div className="prof-copy"><span className="eyebrow">Quem vai te acompanhar</span><h2>Aprenda com o Prof. Sindkrei</h2><p>Na mentoria, o Prof. Sindkrei organiza o estudo de Direito e Processo do Trabalho com foco na aplicação prática: identificação da peça, estrutura, fundamentos, pedidos e treino direcionado à 2ª fase da OAB.</p><p>O objetivo é transformar sua preparação em uma jornada mais clara, estratégica e eficiente — com conteúdo, treino e acompanhamento.</p><div className="prof-sign"><strong>Prof. Sindkrei</strong><span>Mentoria 2ª Fase OAB · Direito do Trabalho</span></div><div className="prof-socials"><a href="https://www.instagram.com/profsindkrei?rpxt=NHM2dGV5cXhucWwx" target="_blank" rel="noreferrer"><Instagram size={19}/> Instagram</a><a href="https://www.youtube.com/@ProfessorSindkrei" target="_blank" rel="noreferrer"><Youtube size={20}/> YouTube</a></div><div className="section-cta"><a className="btn btn-dark" href="#garantia">Quero conhecer a mentoria <ArrowRight size={16}/></a></div></div></div></section>
-
-      <section className="reviews" id="avaliacoes"><div className="container">
-        <SectionTitle eyebrow="Depoimentos reais" title="Histórias de quem trilhou esse caminho com o Prof. Sindkrei" text="Relatos enviados por alunos sobre suas experiências com as aulas e a preparação em Direito do Trabalho."/>
-        <div className="video-testimonials" aria-roledescription="carrossel" aria-label="Depoimentos em vídeo">
-          <div className="video-testimonial-stage">
-            <button type="button" className="video-testimonial-arrow" onClick={() => setActiveVideo((activeVideo - 1 + videoTestimonials.length) % videoTestimonials.length)} aria-label="Ver depoimento em vídeo anterior"><ChevronLeft size={27}/></button>
-            <div className="video-testimonial-frame"><video key={currentVideo.src} src={currentVideo.src} poster={currentVideo.poster} controls playsInline preload="metadata" aria-label={currentVideo.label} /></div>
-            <button type="button" className="video-testimonial-arrow" onClick={() => setActiveVideo((activeVideo + 1) % videoTestimonials.length)} aria-label="Ver próximo depoimento em vídeo"><ChevronRight size={27}/></button>
-          </div>
-          <div className="video-testimonial-dots">{videoTestimonials.map((video, i) => <button type="button" key={video.src} className={activeVideo === i ? "active" : ""} onClick={() => setActiveVideo(i)} aria-label={`Ir para o depoimento em vídeo ${i + 1}`} aria-current={activeVideo === i ? "true" : undefined}/>)}</div>
-        </div>
-        <div className="testimonial-carousel"><div className="testimonial-track">{[0,1].map((copy)=><div className="testimonial-group" key={copy} aria-hidden={copy===1}>{testimonials.map(([name,review],i)=><article className="testimonial-card" key={`${copy}-${name}`}><div className="testimonial-stars">★★★★★</div><p className="testimonial-review">“{review}”</p><div className="testimonial-author"><div className="testimonial-photo-placeholder"><img className="testimonial-photo" src={testimonialPhotos[i]} alt={`Foto de ${name}`} loading="lazy" /></div><div className="testimonial-author-name"><strong>{name}</strong><small>Aluna da mentoria</small></div></div></article>)}</div>)}</div></div><div className="section-cta"><a className="btn btn-dark" href="#garantia">Quero conhecer a mentoria <ArrowRight size={16}/></a></div>
-      </div></section>
-
-      <section className="offer" id="garantia"><div className="container"><div className="offer-card"><div className="offer-head"><span className="eyebrow">Sua próxima etapa começa aqui</span><h2>Uma preparação completa para estudar com método, praticar e evoluir.</h2><p>Veja o que faz parte da Mentoria 2ª Fase OAB – Direito do Trabalho.</p></div><div className="pricing-panel"><div className="pricing-main"><span className="pricing-label">INVESTIMENTO NA MENTORIA</span><strong>R$ 997,80</strong><small>em até 6x de R$ 166,30 no cartão</small></div><div className="pricing-discounts"><div><span>Ex-aluno</span><strong>30% OFF</strong><small>R$ 698,46</small></div><div><span>Pagamento à vista</span><strong>20% OFF</strong><small>R$ 798,24</small><button type="button" className="pricing-coupon" onClick={copyCoupon} aria-label="Copiar cupom PAGVISTA"><Copy size={13}/>{couponCopied ? "Cupom copiado!" : "Cupom PAGVISTA"}</button></div></div></div><div className="offer-grid">
-        {["Aula inaugural gratuita","14 módulos de aulas + módulo extra","5 aulas bônus no módulo extra","Roteiros de aula exclusivos","Lives semanais para dúvidas e direcionamento","3 simulados com correção individualizada","Acervo de peças práticas e questões subjetivas","Mapas mentais, resumos e súmulas trabalhistas","Suporte personalizado durante a preparação"].map(t=><div className="offer-line" key={t}><Check size={18}/>{t}</div>)}
-      </div><div className="offer-bottom"><a className="btn btn-primary" href={checkout} target="_blank" rel="noopener noreferrer">Quero entrar para a mentoria <ArrowRight size={17}/></a></div></div><div className="guarantee guarantee-outside"><ShieldCheck size={30}/><div><b>Garantia de 7 dias</b><small>A contratação conta com garantia de 7 dias. Consulte as condições e o procedimento para solicitação no momento da inscrição.</small></div></div></div></section>
-
-      <section className="faq"><div className="container"><SectionTitle eyebrow="Tire suas dúvidas" title="Perguntas frequentes" text="Informações importantes para você conhecer a mentoria antes de dar o próximo passo."/><div className="faq-list">{faqs.map(([q,a],i)=><div className="faq-item" key={q}><button className="faq-question" aria-expanded={openFaq===i} onClick={()=>setOpenFaq(openFaq===i?null:i)}>{q}<ChevronDown size={19}/></button>{openFaq===i&&<div className="faq-answer">{a}</div>}</div>)}</div><div className="section-cta"><a className="btn btn-dark" href="#garantia">Quero conhecer a mentoria <ArrowRight size={16}/></a></div></div></section>
-
-      <section className="final-cta"><div className="container"><span className="eyebrow">Dê o próximo passo</span><h2>Seu caminho até a 2ª fase pode começar hoje.</h2><p>Conheça a Mentoria 2ª Fase OAB – Direito do Trabalho e prepare-se com conteúdo estruturado, treino prático e acompanhamento direcionado.</p><a className="btn btn-primary" href="#garantia">Quero fazer minha inscrição <MessageCircle size={17}/></a></div></section>
-
-      <footer><div className="container footer-inner"><div><a href="#inicio" aria-label="Voltar ao início"><img className="footer-brand" src={sindkreiLogo.url} alt="Sindkrei" loading="lazy" /></a><p className="footer-copy">Mentoria 2ª Fase OAB · Direito do Trabalho<br/>Preparação com estratégia, prática e direcionamento.</p></div><div className="footer-links">{navLinks.map(([l,h])=><a key={h} href={h}>{l}</a>)}</div></div></footer>
-      <a className="whatsapp-float" href={whatsapp} target="_blank" rel="noreferrer" aria-label="Fale com a equipe pelo WhatsApp"><img src={whatsappIcon.url} alt="" /></a>
-    </main>
-  );
+  const [menuOpen, setMenuOpen] = useState(false);
+  const hydrated = useHydrated();
+  return <main className="english-page" id="inicio">
+    <header className="english-header"><div className="english-container header-inner"><Brand /><nav className="desktop-nav" aria-label="Navegação principal">{navigation.map(([name, href]) => <a href={href} key={href}>{name}</a>)}</nav><a href="#inscricao" className="english-button header-cta">Quero começar <ArrowUpRight size={17} /></a><button className="mobile-menu-button" aria-label={menuOpen ? 'Fechar menu' : 'Abrir menu'} aria-expanded={menuOpen} onClick={() => setMenuOpen(!menuOpen)}>{menuOpen ? <X /> : <Menu />}</button></div>{menuOpen && <nav className="mobile-nav" aria-label="Navegação no celular">{navigation.map(([name, href]) => <a href={href} key={href} onClick={() => setMenuOpen(false)}>{name}<ArrowUpRight size={18} /></a>)}<a href="#inscricao" onClick={() => setMenuOpen(false)}>Quero começar <ArrowRight size={18} /></a></nav>}</header>
+    <section className="english-hero"><div className="hero-grid-lines" aria-hidden="true" /><div className="english-container hero-layout"><div className="hero-copy"><span className="eyebrow"><span className="usa-flag" aria-label="Bandeira dos Estados Unidos" /> SEU INGLÊS. UM MUNDO DE POSSIBILIDADES.</span><h1>Destrave seu inglês.<br />Comece a falar<br />com <em>confiança.</em></h1><p>Do primeiro “hello” às conversas que abrem portas. Uma jornada completa do básico ao avançado, com inglês para a vida real.</p><div className="hero-actions"><a href="#inscricao" className="english-button red-button">Quero transformar meu inglês <ArrowRight size={20} /></a><a href="#quiz" className="hero-secondary"><span><Play size={12} fill="currentColor" /></span> Descobrir meu nível</a></div><div className="hero-values"><span><Check size={16} /> Do básico ao avançado</span><span><Check size={16} /> Foco na comunicação</span><span><Check size={16} /> No seu ritmo</span></div></div><div className="hero-visual"><div className="hero-photo-frame"><img src={student.url} alt="Estudante com caderno em Nova York, inspirando uma nova jornada de inglês" width={1152} height={1440} fetchPriority="high" /><div className="hero-photo-caption"><span>MORE THAN A LANGUAGE.</span><strong>A new way to see the world.</strong></div></div><div className="floating-note hello-note"><span className="note-icon"><MessageCircle size={21} /></span><div><small>YOUR NEXT CHAPTER</small><strong>“Hello, new possibilities!”</strong></div></div><div className="floating-note world-note"><Globe2 size={27} /><div><strong>Seu próximo destino?</strong><span>Um inglês sem fronteiras.</span></div><ArrowUpRight size={20} /></div><span className="hero-side-label">LEARN · CONNECT · EXPLORE</span><div className="hero-star" aria-hidden="true">✳</div></div></div><div className="hero-bottom-line"><span>UM NOVO IDIOMA. NOVAS CONEXÕES.</span><span>YOUR JOURNEY STARTS NOW <MoveRight size={22} /></span></div></section>
+    <div className="benefits-strip"><div className="english-container benefits-inner">{[[BookOpen, 'Do básico ao avançado'], [Mic, 'Inglês na prática'], [Compass, 'Seu ritmo, sua jornada'], [Headphones, 'Escuta e conversação']].map(([Icon, text], i) => { const ItemIcon = Icon as typeof BookOpen; return <span key={i}><ItemIcon size={23} />{text as string}</span>; })}</div></div>
+    <section className="english-section identification" id="curso"><div className="english-container"><div className="section-heading centered"><span className="eyebrow">VOCÊ NÃO ESTÁ SOZINHO</span><h2>Você sabe mais do que consegue falar?<br /><em>Está na hora de mudar isso.</em></h2><p>O inglês não precisa ser uma barreira entre você e a vida que quer viver.</p></div><div className="pain-grid">{[[MessageCircle, 'As palavras somem na hora?', 'Você até entende, mas trava quando precisa responder.'], [Film, 'A legenda virou sua melhor amiga?', 'Filmes, músicas e conversas parecem rápidos demais.'], [Mic, 'O medo de errar fala mais alto?', 'Você fica em silêncio, mesmo quando quer participar.'], [Compass, 'Não sabe por onde começar?', 'Tantos conteúdos soltos, mas nenhuma direção clara.']].map(([Icon, title, text], i) => {const ItemIcon = Icon as typeof BookOpen; return <article className="pain-card" key={i}><span className="pain-icon"><ItemIcon size={25} /></span><h3>{title as string}</h3><p>{text as string}</p></article>;})}</div><div className="reassurance"><span><Sparkles size={23} /></span><p>Não é sobre ter um “dom para idiomas”.<br /><strong>É sobre construir uma base, praticar e seguir uma direção.</strong></p><a href="#modulos">Conheça sua jornada <ArrowRight size={18} /></a></div></div></section>
+    <section className="english-section modules-section" id="modulos"><div className="english-container"><div className="section-heading split-heading"><div><span className="eyebrow">DO PRIMEIRO HELLO AO PRÓXIMO NÍVEL</span><h2>Uma jornada completa<br />para <em>dominar o inglês.</em></h2></div><p>Uma trilha progressiva que conecta conhecimento e comunicação. Cada etapa é um novo passo para ampliar o seu mundo.</p></div><ModuleCarousel /><p className="module-disclaimer"><span>✦</span> Estrutura demonstrativa. O programa final será confirmado na matrícula. Sua evolução depende de prática e dedicação.</p></div></section>
+    <section className="english-section method-section" id="metodo"><div className="english-container method-layout"><div className="section-heading"><span className="eyebrow">MENOS COMPLICAÇÃO. MAIS CONEXÃO.</span><h2>Aprenda. Pratique.<br /><em>Leve para a vida.</em></h2><p>Não basta reconhecer uma palavra. O próximo passo é conseguir usá-la. Nossa proposta aproxima o estudo das situações que importam para você.</p><a href="#quiz" className="english-button blue-button">Encontre seu ponto de partida <ArrowRight size={18} /></a></div><div className="method-steps">{[['01', 'Entenda o essencial', 'Construa uma base clara de vocabulário e estruturas, um passo de cada vez.', BookOpen], ['02', 'Coloque em prática', 'Trabalhe frases e situações do cotidiano para transformar teoria em comunicação.', MessageCircle], ['03', 'Revise e conecte', 'Volte ao que aprendeu, perceba sua evolução e crie novas conexões.', Layers], ['04', 'Ganhe autonomia', 'Leve o idioma para seus interesses, sua rotina e seus próximos objetivos.', Globe2]].map(([number, title, text, Icon], i) => {const ItemIcon = Icon as typeof BookOpen; return <article className="method-step" key={i}><span className="step-number">{number as string}</span><div><h3>{title as string}</h3><p>{text as string}</p></div><ItemIcon size={25} /></article>;})}</div></div></section>
+    <section className="english-section possibilities-section"><div className="english-container"><div className="section-heading centered"><span className="eyebrow">INGLÊS QUE ACONTECE FORA DOS LIVROS</span><h2>Imagine o que você <br />vai conseguir <em>fazer.</em></h2><p>São objetivos para construir ao longo da jornada, não promessas de resultado instantâneo.</p></div><div className="possibilities-grid"><article className="travel-feature"><img src={journey.url} alt="Ponte do Brooklyn e cidade de Nova York ao pôr do sol" width={1792} height={1008} loading="lazy" /><div><span className="eyebrow"><Plane size={17} /> EXPLORE O MUNDO</span><h3>Mais viagem.<br />Menos “como eu digo?”.</h3><p>Peça um café, encontre seu caminho e viva novas experiências com mais autonomia.</p></div><ArrowUpRight size={29} /></article><div className="possibilities-small">{[[MessageCircle, 'Conversar de verdade', 'Se apresentar, conhecer pessoas e compartilhar suas histórias.'], [MonitorPlay, 'Entender o que você ama', 'Se aproximar de filmes, séries, músicas e conteúdos em inglês.'], [BriefcaseBusiness, 'Abrir novas portas', 'Desenvolver a comunicação em reuniões, e-mails e situações profissionais.'], [Heart, 'Expressar quem você é', 'Falar dos seus interesses e participar com mais confiança.']].map(([Icon, title, text], i) => {const ItemIcon = Icon as typeof BookOpen; return <article key={i}><ItemIcon size={27} /><h3>{title as string}</h3><p>{text as string}</p></article>;})}</div></div></div></section>
+    <EnglishQuiz />
+    <section className="english-section resources-section"><div className="english-container"><div className="section-heading centered"><span className="eyebrow">UMA PROPOSTA QUE FAZ SENTIDO</span><h2>Não estude só o idioma.<br /><em>Construa uma relação com ele.</em></h2></div><div className="resource-grid">{[[Layers, 'Uma trilha, não conteúdos soltos', 'Uma sequência progressiva que organiza o caminho do básico ao avançado.'], [Headphones, 'Diferentes formas de aprender', 'Vocabulário, leitura, escuta e comunicação conectados na proposta de aprendizagem.'], [Globe2, 'Contexto de verdade', 'Viagens, trabalho, cultura e situações que você pode reconhecer no dia a dia.']].map(([Icon, title, text], i) => {const ItemIcon = Icon as typeof BookOpen; return <article key={i}><span className="resource-index">0{i + 1}</span><ItemIcon size={30} /><h3>{title as string}</h3><p>{text as string}</p></article>;})}</div></div></section>
+    <section className="english-section institutional-section"><div className="english-container institutional-layout"><div className="institutional-art" aria-hidden="true"><span>ENGLISH IS</span><strong>connection<span>.</span><br />opportunity<span>.</span><br />freedom<span>.</span></strong><Globe2 size={130} strokeWidth={0.6} /><div className="institutional-stars">★ ★ ★</div></div><div className="section-heading"><span className="eyebrow">SOBRE A NOSSA PROPOSTA</span><h2>Seu mundo cresce<br />quando seu inglês <em>evolui.</em></h2><p>O Curso de Inglês nasce de uma ideia simples: aprender um idioma deve aproximar você de pessoas, experiências e possibilidades.</p><p>Uma proposta que valoriza a base, a prática e a constância — respeitando o seu ponto de partida, sem atalhos milagrosos.</p><div className="institutional-note"><GraduationCap size={22} /><span>A apresentação dos instrutores e o programa definitivo serão informados no canal oficial de matrícula.</span></div></div></div></section>
+    <section className="english-section enrollment-section" id="inscricao"><div className="english-container enrollment-layout"><div className="section-heading"><span className="eyebrow"><Star size={16} fill="currentColor" /> SEU PRÓXIMO CAPÍTULO</span><h2>Um novo inglês.<br />Um <em>novo mundo.</em></h2><p>O primeiro passo não precisa ser perfeito.<br />Só precisa ser seu.</p><div className="enrollment-benefits"><span><Check size={19} /> Uma jornada do básico ao avançado</span><span><Check size={19} /> Aprendizado conectado à vida real</span><span><Check size={19} /> Espaço para evoluir no seu ritmo</span></div></div><div className="enrollment-card"><span className="mini-label">CURSO COMPLETO DE INGLÊS</span><h3>Seu futuro começa<br />com um “hello”.</h3><p>Conheça o caminho. Descubra seu ponto de partida. Prepare-se para o próximo passo.</p><div className="enrollment-status"><span className="status-dot" /><div><strong>Informações de matrícula em breve</strong><p>O canal oficial ainda não está disponível. Valores, acesso e condições serão confirmados antes da inscrição.</p></div></div><a href="#quiz" className="english-button red-button">Enquanto isso, descubra seu nível <ArrowRight size={18} /></a><a href="#modulos" className="enrollment-secondary">Explorar os módulos do curso <ArrowUpRight size={17} /></a><small>Sem cobrança ou cadastro nesta página.</small></div></div></section>
+    <section className="english-section faq-section" id="duvidas"><div className="english-container faq-layout"><div className="section-heading"><span className="eyebrow">LET’S CLEAR THINGS UP</span><h2>Boas perguntas.<br /><em>Respostas claras.</em></h2><p>Antes de começar, entenda a proposta e o que ainda será confirmado.</p><span className="faq-illustration" aria-hidden="true">?</span></div><div className="faq-list">{faqs.map(([question, answer], i) => <details key={question}><summary><span className="faq-number">{String(i + 1).padStart(2, '0')}</span><span>{question}</span><span className="faq-plus">+</span></summary><p>{answer}</p></details>)}</div></div></section>
+    <section className="final-section"><div className="english-container"><span className="eyebrow">THE NEXT CHAPTER IS YOURS</span><h2>O mundo tem muito a dizer.<br /><em>Faça parte da conversa.</em></h2><a href="#inscricao" className="english-button red-button">Quero começar minha jornada <ArrowRight size={20} /></a><span className="final-star" aria-hidden="true">✳</span></div></section>
+    <footer className="english-footer"><div className="english-container"><div className="footer-top"><Brand footer /><p>Um novo idioma.<br />Um mundo de possibilidades.</p><nav aria-label="Navegação do rodapé">{navigation.map(([name, href]) => <a href={href} key={href}>{name}</a>)}<a href="#duvidas">Dúvidas frequentes</a></nav></div><div className="footer-bottom"><span>Curso de Inglês · Aprenda. Conecte. Explore.</span><span>MADE FOR YOUR NEXT CHAPTER <span className="usa-flag" aria-label="Bandeira dos Estados Unidos" /></span></div></div></footer>
+    {hydrated && <span hidden data-testid="page-ready" />}
+  </main>;
 }
-
-export const Route = createFileRoute("/")({
+export const Route = createFileRoute('/')({
   head: () => ({
     meta: [
-      { title: "Mentoria 2ª Fase OAB | Direito do Trabalho — Prof. Sindkrei" },
-      { name: "description", content: "Prepare-se para a 2ª fase da OAB em Direito do Trabalho com 14 módulos, aulas bônus, lives semanais e simulados com correção individualizada." },
-      { property: "og:title", content: "Mentoria 2ª Fase OAB — Direito do Trabalho | Prof. Sindkrei" },
-      { property: "og:description", content: "Estratégia, prática e direcionamento para sua preparação na 2ª fase da OAB." },
-      { property: "og:type", content: "website" },
-      { property: "og:image", content: "https://sindkrei.lovable.app/sindkrei-compartilhamento.png" },
-      { property: "og:image:width", content: "1200" },
-      { property: "og:image:height", content: "630" },
-      { property: "og:image:alt", content: "Sindkrei — Mentoria 2ª Fase OAB em Direito do Trabalho" },
-      { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:image", content: "https://sindkrei.lovable.app/sindkrei-compartilhamento.png" },
-      { name: "twitter:image:alt", content: "Sindkrei — Mentoria 2ª Fase OAB em Direito do Trabalho" },
+      {title: 'Curso de Inglês | Destrave seu inglês e amplie seu mundo'},
+      {name: 'description', content: 'Uma jornada completa de inglês do básico ao avançado, com comunicação para a vida real. Conheça os módulos e descubra seu nível com um quiz indicativo.'},
+      {property: 'og:title', content: 'Curso de Inglês — Um mundo de possibilidades'},
+      {property: 'og:description', content: 'Destrave seu inglês e comece a falar com confiança. Explore a jornada e descubra seu ponto de partida.'},
+      {property: 'og:type', content: 'website'},
+      {name: 'twitter:card', content: 'summary_large_image'},
     ],
     links: [
-      { rel: "preconnect", href: "https://fonts.googleapis.com" },
-      { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
-      { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" },
-      { rel: "stylesheet", href: landingCss },
+      {rel: 'preconnect', href: 'https://fonts.googleapis.com'},
+      {rel: 'preconnect', href: 'https://fonts.gstatic.com', crossOrigin: 'anonymous'},
+      {rel: 'stylesheet', href: 'https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap'},
+      {rel: 'stylesheet', href: landingCss},
     ],
   }),
   component: Index,
 });
-
